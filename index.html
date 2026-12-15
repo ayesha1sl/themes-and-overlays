@@ -141,6 +141,22 @@ footer .img{position:relative}footer .img img{width:100%;min-width:450px;display
 .bp .bb{display:flex;justify-content:flex-end;gap:10px;margin-top:26px}
 .bp button{border-radius:24px;padding:10px 16px;font-size:12px;font-weight:500}
 .bp .op{background:#fde3c4;color:#4a2c00}.bp .cn{background:#6b3e00;color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 4px #6b3e00}
+
+/* Prototype flow switcher (not part of the design) */
+.flows{position:fixed;right:24px;bottom:0;transform:translateY(calc(100% - 34px));transition:transform .25s ease;z-index:200;width:340px;font-size:13px}
+.flows.up{transform:translateY(0)}
+.flows-tab{border:0;cursor:pointer;display:flex;align-items:center;gap:6px;margin:0 0 0 auto;height:34px;padding:0 14px;background:#80f5d2;color:#09161d;font-weight:500;border-radius:8px 8px 0 0}
+.flows-tab img{filter:brightness(0);transition:transform .25s}.flows:not(.up) .flows-tab img{transform:rotate(180deg)}
+.flows-body{background:#2b383f;border:1px solid #4a585f;border-bottom:0;border-radius:8px 8px 0 0;padding:14px 16px 16px;display:grid;gap:12px;box-shadow:0 -8px 24px rgba(0,0,0,.4)}
+.flow-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.flow-row>span{color:#bdc2c4}
+.seg{display:flex;background:#17242d;border-radius:6px;padding:3px}
+.seg button{background:none;border:0;cursor:pointer;padding:5px 12px;border-radius:4px;color:#bdc2c4;font-weight:500}.seg button.on{background:#80f5d2;color:#09161d}
+
+/* Mac: Reactive Sources unsupported (Figma 6874-60154) */
+.macnote{display:flex;gap:8px;align-items:flex-start;background:#ff515114;color:#ff5151;padding:8px;border-radius:4px;line-height:normal}
+.macnote button{background:none;border:0;padding:0;cursor:pointer;display:flex}
+.dside{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.rshead{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style></head><body>
 <header class="top"><a href="#"><img src="assets/logo.svg" width="190" height="32" alt="Streamlabs"></a>
 <nav class="menu"><button>Products<i class="car"><img src="assets/carot.svg" width="8" height="5" alt=""></i></button><button>Resources<i class="car"><img src="assets/carot.svg" width="8" height="5" alt=""></i></button></nav>
@@ -160,7 +176,8 @@ footer .img{position:relative}footer .img img{width:100%;min-width:450px;display
 <!-- ===== Reactive Sources ===== -->
 <div id="v-reactive" hidden>
 <div class="hm-top">
-<h1>Reactive Sources</h1>
+<div class="rshead"><h1>Reactive Sources</h1>
+<div class="macnote" id="rmacnote" role="status" hidden><img src="assets/mac/information.svg" width="14" height="14" alt=""><span>Reactive Sources are not supported on Mac yet, stay tuned!</span><button type="button" aria-label="Dismiss"><img src="assets/mac/close.svg" width="14" height="14" alt=""></button></div></div>
 <section class="crs" id="crs">
 <button class="arw" data-step="-1" aria-label="Previous"><img src="assets/rs2/prev.svg" width="23.59" height="23.59" alt=""></button>
 <div class="txt"><h2><img src="assets/spark.svg" width="20" height="20" alt=""><span></span></h2><p></p>
@@ -252,8 +269,8 @@ footer .img{position:relative}footer .img img{width:100%;min-width:450px;display
 <div class="dhead"><img class="av" src="assets/det/avatar.png" alt="Imagine">
 <div class="info"><h1 id="dtitle">Snowflakes</h1>
 <div class="dmeta"><a class="by" href="#">by <u>Imagine</u><img src="assets/det/popout.svg" width="14" height="14" alt=""></a><span>12 installs</span><span>8 items in bundle</span><button class="games" type="button"><u>52 dynamic games</u><img src="assets/home/dropdown.svg" width="14" height="14" alt=""></button></div></div>
-<div class="dact"><button class="btn teal" id="dinstall">Select &amp; Install</button><button class="btn teal" id="dscene" hidden>Add to Scene</button><button class="btn ico" id="dmore" aria-label="More options"><img src="assets/det/more.svg" width="14" height="14" alt=""></button>
-<div class="dmenu" id="dmenu" hidden><button id="dshare"><img src="assets/inv/link.svg" width="14" height="14" alt=""><span>Share Link</span></button><button class="rm" id="dremove" hidden><img src="assets/inv/remove.svg" width="14" height="14" alt="">Remove from Collections</button></div></div></div>
+<div class="dside"><div class="macnote" id="dmacnote" role="status" hidden><img src="assets/mac/information.svg" width="14" height="14" alt=""><span>Reactive Sources are not supported on Mac yet, stay tuned!</span><button type="button" aria-label="Dismiss"><img src="assets/mac/close.svg" width="14" height="14" alt=""></button></div><div class="dact"><button class="btn teal" id="dinstall">Select &amp; Install</button><button class="btn teal" id="dscene" hidden>Add to Scene</button><button class="btn ico" id="dmore" aria-label="More options"><img src="assets/det/more.svg" width="14" height="14" alt=""></button>
+<div class="dmenu" id="dmenu" hidden><button id="dshare"><img src="assets/inv/link.svg" width="14" height="14" alt=""><span>Share Link</span></button><button class="rm" id="dremove" hidden><img src="assets/inv/remove.svg" width="14" height="14" alt="">Remove from Collections</button></div></div></div></div>
 <div class="tev"><b>Test Game Events:</b><button class="btn">Elimination</button><button class="btn">Death</button><button class="btn">Defeat</button><button class="btn">Victory</button></div>
 <div class="gal"><img class="main" id="dmain" src="assets/det/f0.png" alt="">
 <div class="thumbs" id="dthumbs"></div></div>
@@ -276,6 +293,7 @@ footer .img{position:relative}footer .img img{width:100%;min-width:450px;display
 <div class="bp" id="bprompt" role="dialog" hidden><h3>Open Streamlabs Desktop?</h3><p>https://streamlabs.com wants to open this application.</p>
 <label><input type="checkbox">Always allow streamlabs.com to open links of this type in the associated app</label>
 <div class="bb"><button class="op" id="bopen">Open Streamlabs Desktop</button><button class="cn" id="bcancel">Cancel</button></div></div>
+<div class="flows" id="flows"><button class="flows-tab" id="flowstab" aria-expanded="false"><img src="assets/home/dropdown.svg" width="12" height="12" alt="">Prototype flows</button><div class="flows-body" id="flowsbody"></div></div>
 <script>
 // ---------- shared data ----------
 // [title, [name, author, ...]]; row r uses thumbnails assets/t{r*8+i}.png
@@ -285,7 +303,7 @@ const R=[
 ["TikTok & Shorts Friendly",["Pixel","Tactical Lion Designs","Cyber Nights","FragileGFX","Lofi Chill Nights","Hexeum","Sakura Lofi","SylphVisuals","Lofi Desk","Kudos","Lofi Vibes","FragileGFX","Pixel Japan","FragileGFX","Lofi City","Hexeum"]]];
 const AI=new Set(["Nocturne","Delicate","Sakura Lofi"]); // cards marked with the AI icon on the Reactive Sources page
 const WIDGETS=["Alert Box","Game Pulse","Game Event Counters|new","Game Event Goals|new","Goals","Event List","Tip Jar","Viewer Count","Credits","Donation Ticker","Chat Box","Spin Wheel"].map(w=>w.split('|'));
-const RTYPES=["Game Events Tracker","Full Animation Effect","Counter","Alert Counter","Pets","Game Events Goals","Automations"];
+const RTYPES=["Game Events Tracker","Full Animation Effect","Counter","Alert Counter","Game Events Goals","Automations"];
 
 // ---------- shared builders ----------
 const rcard=([img,n,by],href,icon="assets/nav/home.svg")=>`<a class="rc" href="${href==='#owned'?href:'#details'}" data-name="${n}"><img src="${img.includes('/')?img:`assets/rs/${img}.png`}" alt=""><div class="info"><div class="n"><img src="${icon}" width="14" height="14" alt="">${n}</div><div class="by">by ${by}</div></div></a>`;
@@ -423,7 +441,7 @@ dback.onclick=()=>location.hash=document.getElementById('v-details').classList.c
 // the bundle being viewed: whichever card was clicked (gallery images are the Snowflakes placeholder)
 let cur={name:'Snowflakes',img:'assets/det/f0.png',by:'Imagine'};
 document.addEventListener('click',e=>{const c=e.target.closest('a.rc,a.hc');if(!c)return;
-cur={name:c.dataset.name,img:c.querySelector('img').getAttribute('src'),by:(c.querySelector('.by')?.textContent||'').replace(/^by /,'')};dtitle.textContent=cur.name});
+cur={name:c.dataset.name,img:c.querySelector('img').getAttribute('src'),by:(c.querySelector('.by')?.textContent||'').replace(/^by /,''),reactive:!!(c.closest('#v-reactive')||c.querySelector('img[src*="rs2/ai"]')||c.querySelector('img[src*="nav/ai"]')||(c.closest('#v-inventory')&&inv.find(x=>x.name===c.dataset.name)?.reactive))};dtitle.textContent=cur.name});
 const addInv=()=>{if(!inv.some(c=>c.name===cur.name)){inv.unshift({...cur});saveInv();renderInv()}};
 // owned-bundle menu
 dmore.onclick=e=>{e.stopPropagation();dmenu.hidden=!dmenu.hidden};
@@ -470,4 +488,22 @@ const box=document.createElement('div');for(const t of items){const a=document.c
 h.onclick=e=>{e.preventDefault();const o=h.classList.toggle('open');h.setAttribute('aria-expanded',o);box.hidden=!o};cols.append(h,box)}
 cols.addEventListener('click',e=>{const a=e.target.closest('a.ci');if(!a)return;e.preventDefault();cols.querySelectorAll('a.ci.sel').forEach(x=>x.classList.remove('sel'));a.classList.add('sel')});
 colbtn.onclick=e=>{e.preventDefault();const o=colbtn.classList.toggle('open');colbtn.setAttribute('aria-expanded',o);cols.hidden=!o}}
+
+// Prototype flow switcher: add new flows to FLOWS. Current picks live in window.flow,
+// on <body data-*> (e.g. body[data-os="mac"]) and fire a 'flowchange' event.
+const FLOWS=[{key:'os',label:'Computer',opts:[['pc','PC'],['mac','Mac']]},{key:'plan',label:'Plan',opts:[['free','Non-Ultra'],['ultra','Ultra']]}];
+window.flow={};{let saved={};try{saved=JSON.parse(localStorage.getItem('sl-flow'))||{}}catch(e){}
+const fl=document.getElementById('flows'),body=document.getElementById('flowsbody'),tab=document.getElementById('flowstab');
+const set=(k,v)=>{flow[k]=v;document.body.dataset[k]=v;body.querySelectorAll(`[data-k="${k}"] button`).forEach(b=>b.classList.toggle('on',b.dataset.v===v));try{localStorage.setItem('sl-flow',JSON.stringify(flow))}catch(e){}document.dispatchEvent(new CustomEvent('flowchange',{detail:{key:k,value:v,flow}}))};
+for(const f of FLOWS){const r=document.createElement('div');r.className='flow-row';r.innerHTML=`<span>${f.label}</span><div class="seg" data-k="${f.key}">${f.opts.map(([v,t])=>`<button data-v="${v}">${t}</button>`).join('')}</div>`;body.append(r);
+r.querySelector('.seg').onclick=e=>{const b=e.target.closest('button');if(b)set(f.key,b.dataset.v)};
+set(f.key,f.opts.some(o=>o[0]===saved[f.key])?saved[f.key]:f.opts[0][0])}
+tab.onclick=()=>{const o=fl.classList.toggle('up');tab.setAttribute('aria-expanded',o)}}
+
+// Mac users: Reactive Sources aren't supported yet. Banner shows on the Reactive Sources page
+// and on details pages for reactive bundles; X hides it until the next visit.
+const macNotes=()=>{const mac=document.body.dataset.os==='mac';
+rmacnote.hidden=!(mac&&location.hash==='#reactive');dmacnote.hidden=!(mac&&cur.reactive&&/^#(details|owned)$/.test(location.hash))};
+for(const n of[rmacnote,dmacnote])n.querySelector('button').onclick=()=>n.hidden=true;
+addEventListener('hashchange',macNotes);document.addEventListener('flowchange',macNotes);macNotes();
 </script></body></html>
