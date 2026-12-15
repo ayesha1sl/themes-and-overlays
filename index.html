@@ -157,6 +157,16 @@ footer .img{position:relative}footer .img img{width:100%;min-width:450px;display
 .macnote button{background:none;border:0;padding:0;cursor:pointer;display:flex}
 .dside{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .rshead{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* Automation details, non-Ultra (Figma 6843-23722) */
+#v-details:not(.auto) .oa,#v-details.auto .na{display:none!important}
+.avs{width:64px;height:64px;border-radius:50%;overflow:hidden;position:relative;background:#2b383f;box-shadow:0 4px 8px #09161d3d;flex-shrink:0}
+.avs img{position:absolute;height:100%;width:887.5%;max-width:none;left:-17.29%;top:5.35%}
+.anote{display:flex;gap:8px;align-items:flex-start;background:#72d5ff14;color:#72d5ff;padding:8px;border-radius:8px;line-height:normal}
+.anote button{background:none;border:0;padding:0;cursor:pointer;display:flex}
+.tev .new{color:#c57bff;font-weight:500}.tev .btn img{margin-right:8px;vertical-align:-2px}
+.tev .btn.mute{background:#09161d}.tev .btn.on{background:#09161d}
+.gal video.main{background:#000}.thumbs video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 </style></head><body>
 <header class="top"><a href="#"><img src="assets/logo.svg" width="190" height="32" alt="Streamlabs"></a>
 <nav class="menu"><button>Products<i class="car"><img src="assets/carot.svg" width="8" height="5" alt=""></i></button><button>Resources<i class="car"><img src="assets/carot.svg" width="8" height="5" alt=""></i></button></nav>
@@ -266,14 +276,19 @@ footer .img{position:relative}footer .img img{width:100%;min-width:450px;display
 <!-- ===== Bundle details (no sidebar) ===== -->
 <div id="v-details" hidden>
 <button class="back" id="dback"><img src="assets/det/back.svg" width="14" height="10" alt=""><span>Back</span></button>
-<div class="dhead"><img class="av" src="assets/det/avatar.png" alt="Imagine">
+<div class="dhead"><img class="av na" src="assets/det/avatar.png" alt="Imagine"><div class="avs oa"><img src="assets/auto/avatar.png" alt="Streamlabs"></div>
 <div class="info"><h1 id="dtitle">Snowflakes</h1>
-<div class="dmeta"><a class="by" href="#">by <u>Imagine</u><img src="assets/det/popout.svg" width="14" height="14" alt=""></a><span>12 installs</span><span>8 items in bundle</span><button class="games" type="button"><u>52 dynamic games</u><img src="assets/home/dropdown.svg" width="14" height="14" alt=""></button></div></div>
-<div class="dside"><div class="macnote" id="dmacnote" role="status" hidden><img src="assets/mac/information.svg" width="14" height="14" alt=""><span>Reactive Sources are not supported on Mac yet, stay tuned!</span><button type="button" aria-label="Dismiss"><img src="assets/mac/close.svg" width="14" height="14" alt=""></button></div><div class="dact"><button class="btn teal" id="dinstall">Select &amp; Install</button><button class="btn teal" id="dscene" hidden>Add to Scene</button><button class="btn ico" id="dmore" aria-label="More options"><img src="assets/det/more.svg" width="14" height="14" alt=""></button>
+<div class="dmeta oa"><a class="by" href="#">by <u>Streamlabs</u><img src="assets/det/popout.svg" width="14" height="14" alt=""></a><span>12 installs</span><span>4 items in bundle</span><button class="games" type="button"><u>1 game supported</u><img src="assets/home/dropdown.svg" width="14" height="14" alt=""></button></div>
+<div class="dmeta na"><a class="by" href="#">by <u>Imagine</u><img src="assets/det/popout.svg" width="14" height="14" alt=""></a><span>12 installs</span><span>8 items in bundle</span><button class="games" type="button"><u>52 dynamic games</u><img src="assets/home/dropdown.svg" width="14" height="14" alt=""></button></div></div>
+<div class="dside"><div class="macnote" id="dmacnote" role="status" hidden><img src="assets/mac/information.svg" width="14" height="14" alt=""><span>Reactive Sources are not supported on Mac yet, stay tuned!</span><button type="button" aria-label="Dismiss"><img src="assets/mac/close.svg" width="14" height="14" alt=""></button></div><div class="anote oa" id="anote" role="status"><img src="assets/auto/info.svg" width="14" height="14" alt=""><span>Up to <b>5 active automations</b> on Desktop (10 with Ultra).</span><button type="button" aria-label="Dismiss"><img src="assets/auto/close.svg" width="14" height="14" alt=""></button></div>
+<div class="dact"><button class="btn teal oa" id="dadd">Add to Desktop</button><button class="btn teal na" id="dinstall">Select &amp; Install</button><button class="btn teal" id="dscene" hidden>Add to Scene</button><button class="btn ico" id="dmore" aria-label="More options"><img src="assets/det/more.svg" width="14" height="14" alt=""></button>
 <div class="dmenu" id="dmenu" hidden><button id="dshare"><img src="assets/inv/link.svg" width="14" height="14" alt=""><span>Share Link</span></button><button class="rm" id="dremove" hidden><img src="assets/inv/remove.svg" width="14" height="14" alt="">Remove from Collections</button></div></div></div></div>
-<div class="tev"><b>Test Game Events:</b><button class="btn">Elimination</button><button class="btn">Death</button><button class="btn">Defeat</button><button class="btn">Victory</button></div>
-<div class="gal"><img class="main" id="dmain" src="assets/det/f0.png" alt="">
+<div class="tev oa" id="atev"><span class="new">New</span><b>Test Trigger:</b><button class="btn" data-v="victory"><img src="assets/auto/play.svg" width="14" height="14" alt="">Victory Royale</button><button class="btn" data-v="elimination"><img src="assets/auto/play.svg" width="14" height="14" alt="">Player Eliminated</button><button class="btn" data-v="death"><img src="assets/auto/play.svg" width="14" height="14" alt="">Low Player Health</button><button class="btn" data-v="knockout"><img src="assets/auto/play2.svg" width="14" height="14" alt="">Enemy Knocked</button><button class="btn mute" id="amute"><img src="assets/auto/mute.svg" width="14" height="14" alt=""><span>Mute</span></button></div>
+<div class="tev na"><b>Test Game Events:</b><button class="btn">Elimination</button><button class="btn">Death</button><button class="btn">Defeat</button><button class="btn">Victory</button></div>
+<div class="gal na"><img class="main" id="dmain" src="assets/det/f0.png" alt="">
 <div class="thumbs" id="dthumbs"></div></div>
+<div class="gal oa"><video class="main" id="dvid" playsinline preload="metadata"></video>
+<div class="thumbs" id="athumbs"></div></div>
 </div>
 <!-- install modal -->
 <div class="ov" id="imodal" hidden><div class="mdl" role="dialog" aria-modal="true" aria-labelledby="ititle">
@@ -404,6 +419,10 @@ go(slide);
 rs0.innerHTML=[["g0","Pixel","Free · 24k installs"],["g1","Retro Lofi","Free · 24k installs"],["g2","Tempest v2","Ultra · 9k installs"],["g3","Streak","Free · 24k installs"],["g4","DROID","Free · 24k installs"],["g5","Polar Lights","some1new"],["g5","Polar Lights","some1new"]].map(c=>rcard(c,'#reactive')).join('');
 rsrows.innerHTML=R.map((x,i)=>hrow(x,i,'#reactive',true)).join('');
 [...rsv.querySelectorAll('.rc,.hc')].forEach((c,k)=>c.dataset.cat=RTYPES[(k*3)%RTYPES.length]);
+// Automations row (Figma 7010-32371..32435), all Reactive Type "Automations"
+{const A=[['Fortnite','fortnite-override.jpeg'],['Valorant','valorant.jfif'],['League of Legends','league of legends.jfif'],['Marvel Rivals','marvel rivals.png'],['Counter Strike 2','counter strike 2.jpg'],['Warzone','warzone.jpg']];
+rsrows.insertAdjacentHTML('afterbegin',hrow(['Automations',A.flatMap(a=>[a[0],'Streamlabs'])],0,'#reactive',true,'assets/rs2/ai.svg',A.map(a=>'assets/automation/title-images/'+encodeURI(a[1]))));
+rsrows.firstElementChild.querySelectorAll('.hc').forEach(c=>c.dataset.cat='Automations');rsrows.querySelector('.hc[data-name="Fortnite"]').dataset.auto='fortnite'}
 // filters (Specific Game / Language / Platform don't filter the placeholder cards yet)
 single(ddRType,["All",...RTYPES]);setVal(ddRType,'All');
 multi(ddGame,["Apex Legends","Arc Raiders","Battlefield 6","Call of Duty: Black Ops 6 & 7","Call of Duty: Warzone","Counter-Strike 2 (CS2)","Dead by Daylight","Deadlock","Fortnite","League of Legends","Marvel Rivals","Overwatch 2","Valorant","War Thunder"],'All Supported Games (Global)');
@@ -418,8 +437,8 @@ rq.oninput=applyRS;rbar.addEventListener('ddchange',applyRS);
 // ---------- Inventory ----------
 // starts empty; bundles are added on Select & Install. Kept in this browser only (placeholder for a real account).
 const ITYPES=["Overlays","Alerts","Widget Themes"];
-let inv=[];try{inv=JSON.parse(localStorage.getItem('sl-inv'))||[]}catch(e){}
-const saveInv=()=>{try{localStorage.setItem('sl-inv',JSON.stringify(inv))}catch(e){}};
+let inv=[];
+const saveInv=()=>{}; // inventory lives in memory only, so a refresh empties it
 const renderInv=()=>{igrid.innerHTML=inv.map(c=>rcard([c.img,c.name,c.by],'#owned')).join('');
 [...igrid.children].forEach((c,k)=>c.dataset.type=ITYPES[k%3]);applyInv()};
 single(ddIType,["All",...ITYPES]);setVal(ddIType,'All');
@@ -441,7 +460,7 @@ dback.onclick=()=>location.hash=document.getElementById('v-details').classList.c
 // the bundle being viewed: whichever card was clicked (gallery images are the Snowflakes placeholder)
 let cur={name:'Snowflakes',img:'assets/det/f0.png',by:'Imagine'};
 document.addEventListener('click',e=>{const c=e.target.closest('a.rc,a.hc');if(!c)return;
-cur={name:c.dataset.name,img:c.querySelector('img').getAttribute('src'),by:(c.querySelector('.by')?.textContent||'').replace(/^by /,''),reactive:!!(c.closest('#v-reactive')||c.querySelector('img[src*="rs2/ai"]')||c.querySelector('img[src*="nav/ai"]')||(c.closest('#v-inventory')&&inv.find(x=>x.name===c.dataset.name)?.reactive))};dtitle.textContent=cur.name});
+cur={name:c.dataset.name,img:c.querySelector('img').getAttribute('src'),by:(c.querySelector('.by')?.textContent||'').replace(/^by /,''),reactive:!!(c.closest('#v-reactive')||c.querySelector('img[src*="rs2/ai"]')||c.querySelector('img[src*="nav/ai"]')||(c.closest('#v-inventory')&&inv.find(x=>x.name===c.dataset.name)?.reactive)),auto:c.dataset.auto||(c.closest('#v-inventory')&&inv.find(x=>x.name===c.dataset.name)?.auto)};dtitle.textContent=cur.name});
 const addInv=()=>{if(!inv.some(c=>c.name===cur.name)){inv.unshift({...cur});saveInv();renderInv()}};
 // owned-bundle menu
 dmore.onclick=e=>{e.stopPropagation();dmenu.hidden=!dmenu.hidden};
@@ -506,4 +525,21 @@ const macNotes=()=>{const mac=document.body.dataset.os==='mac';
 rmacnote.hidden=!(mac&&location.hash==='#reactive');dmacnote.hidden=!(mac&&cur.reactive&&/^#(details|owned)$/.test(location.hash))};
 for(const n of[rmacnote,dmacnote])n.querySelector('button').onclick=()=>n.hidden=true;
 addEventListener('hashchange',macNotes);document.addEventListener('flowchange',macNotes);macNotes();
+
+// Automation details (Fortnite): each Test Trigger plays its preview video in the main frame
+{const dir='assets/automation/fortnite%20videos/fortnite_',V=['victory','elimination','death','knockout'],dv=document.getElementById('v-details');
+athumbs.innerHTML=V.map((v,i)=>`<button class="${i?'':'on'}" data-v="${v}" aria-label="Play ${v}"><video muted preload="metadata" src="${dir}${v}-preview.mp4#t=0.5"></video></button>`).join('');
+const mark=v=>atev.querySelectorAll('[data-v]').forEach(b=>{const on=b.dataset.v===v,i=b.querySelector('img');i.dataset.p||=i.getAttribute('src');b.classList.toggle('on',on);i.src=on?'assets/auto/pause.svg':i.dataset.p});
+const play=v=>{dvid.src=dir+v+'-preview.mp4';dvid.play().catch(()=>{});
+[...athumbs.children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));mark(v)};
+atev.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.classList.contains('on')){dvid.pause();mark()}else play(b.dataset.v)};
+athumbs.onclick=e=>{const b=e.target.closest('button');if(b)play(b.dataset.v)};
+dvid.onended=()=>mark();
+amute.onclick=()=>{dvid.muted=!dvid.muted;amute.querySelector('span').textContent=dvid.muted?'Unmute':'Mute'};
+anote.querySelector('button').onclick=()=>anote.hidden=true;
+dadd.onclick=()=>{addInv();bprompt.hidden=false};
+const autoMode=()=>{const on=!!cur.auto&&/^#(details|owned)$/.test(location.hash);dv.classList.toggle('auto',on);
+anote.hidden=document.body.dataset.plan==='ultra';dadd.hidden=location.hash==='#owned';
+if(on){dvid.src=dir+V[0]+'-preview.mp4#t=0.5';[...athumbs.children].forEach((b,i)=>b.classList.toggle('on',!i));mark()}else dvid.pause()};
+addEventListener('hashchange',autoMode);document.addEventListener('flowchange',autoMode);autoMode()}
 </script></body></html>
