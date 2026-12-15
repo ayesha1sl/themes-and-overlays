@@ -9,7 +9,10 @@
 .wrap{display:flex}
 aside{width:240px;flex-shrink:0;background:#2b383f;padding:16px;position:sticky;top:80px;height:calc(100vh - 80px);display:flex;flex-direction:column}
 aside a{display:flex;gap:8px;align-items:center;padding:8px;line-height:1.5;border-radius:6px;color:#bdc2c4;font-weight:500}aside a:hover{background:#37444b}aside a.on{color:#fff}aside a.on>img:first-child{filter:brightness(0) invert(1)}
-aside .new{color:#c57bff}aside .chev{margin-left:auto}aside .fb{margin-top:auto}
+aside .new{color:#c57bff}aside .chev{margin-left:auto;transition:transform .15s}aside .fb{margin-top:auto}
+aside{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#4a585f transparent}aside>*{flex-shrink:0}
+aside a.open{color:#fff}aside a.open>img:first-child{filter:brightness(0) invert(1)}aside a.open>.chev{transform:rotate(180deg)}
+.cols a.cg{color:#fff}.cols a.ci{padding:8px 8px 8px 16px}.cols a.ci.sel{color:#fff}
 main{flex:1;min-width:0}
 [hidden]{display:none!important}
 .sub{color:#91979a;padding:24px 32px}
@@ -148,8 +151,9 @@ footer .img{position:relative}footer .img img{width:100%;min-width:450px;display
 <a href="#reactive" data-view="reactive"><img src="assets/nav/ai.svg" width="14" height="14" alt="">Reactive Sources <span class="new">New</span></a>
 <a href="#alert" data-view="alert"><img src="assets/nav/alert-box.svg" width="14" height="14" alt="">Alert Box</a>
 <a href="#inventory" data-view="inventory"><img src="assets/nav/save.svg" width="14" height="14" alt="">Inventory</a>
-<a href="#"><img src="assets/overview.svg" width="14" height="14" alt="">Collections<img class="chev" src="assets/home/dropdown.svg" width="14" height="14" alt=""></a>
-<a class="help" href="#"><img src="assets/question.svg" width="14" height="14" alt="">Help/Guides<img src="assets/popout.svg" width="14" height="14" alt=""></a>
+<a href="#" id="colbtn" aria-expanded="false"><img src="assets/overview.svg" width="14" height="14" alt="">Collections<img class="chev" src="assets/home/dropdown.svg" width="14" height="14" alt=""></a>
+<div class="cols" id="cols" hidden></div>
+<a class="help" href="https://streamlabs.com/content-hub/post/how-to-navigate-streamlabs-overlay-library" target="_blank" rel="noopener"><img src="assets/question.svg" width="14" height="14" alt="">Help/Guides<img src="assets/popout.svg" width="14" height="14" alt=""></a>
 <a class="fb" href="#"><img src="assets/community.svg" width="14" height="14" alt="">Share Feedback</a>
 </aside>
 <main>
@@ -454,4 +458,16 @@ document.querySelector('.wrap').hidden=v==='details';closeModal();bprompt.hidden
 document.querySelectorAll('aside a[data-view]').forEach(a=>a.classList.toggle('on',a.dataset.view===v));
 for(const k of['home','reactive','alert','details','inventory'])document.getElementById('v-'+k).hidden=k!==v;closeAll();scrollTo(0,0)};
 addEventListener('hashchange',show);show();
+
+// Collections sidebar dropdown (Figma 6885-73455)
+const COLS={Style:['Anime','Cartoon','Cozy','Cute & Kawaii','Fantasy','Fighting','FPS','Hero Shooter','Horror','MOBA','Neon','Pixel Art','Pride','Retro','Simple & Minimalist','Space','Vaporwave','Y2K'],
+Game:['077','Among Us','Apex Legends','ARC Raiders','Armored Core',"Assassin's Creed",'Avowed',"Baldur's Gate",'Barbie','Battlefield','Big Walk','Black Myth: Wukong','Borderlands 4','Call of Duty','Chess','Cities: Skylines','Civilization','CONTROL Resonant','Counter-Strike','Crimson Desert','Cyberpunk','Dark Souls','Dead Island','Deadlock','Death Stranding','Destiny 2','Diablo','Doom','Dota 2','Dungeons & Dragons','Dynasty Warriors','Elden Ring','FIFA','Final Fantasy',"Five Nights at Freddy's",'Fortnite','Forza Motorsport','Frostpunk','Gears of War','Genshin Impact','God of War','Grand Theft Auto','Halo','Hearthstone','Hell Is Us','Hellblade','Helldivers','Hollow Knight','Homeworld','Hytale','Indiana Jones','Kingdom Come','League of Legends','Life By You','Little Kitty, Big City','Little Nightmares','Mafia','Magic: The Gathering','Marathon','Marvel Tokon: Fighting Souls','Metaphor: ReFantazio','Minecraft','Monster Hunter','osu!','Overwatch 2','Persona','Phantom Blade','Pokémon','Pragmata','PUBG: Battlegrounds','Red Dead Redemption','Resident Evil','Rivals','Roblox','Rocket League','Runescape','S.T.A.L.K.E.R.','Sea of Thieves','Shin Megami Tensei','Silent Hill','Skull and Bones','Split Fiction','Starfield','Teamfight Tactics','The Outer Worlds','The Witcher',"Tom Clancy's Rainbow Six Siege",'Valor Mortis','Valorant','Warhammer 40K','World of Goo','World of Warcraft','Zelda'],
+Language:['Deutsch','Español','Français','Nederlands','Português','Português (Brazil)','Türkçe','Русский','日本語','简体中文 (Simplified)'],
+Category:['Animated','Art','Autumn','Charity','Christmas & Winter Holidays','Collab Cam','Game Pulse','Halloween','Just Chatting','Kick','Music','Patreon','Podcast','Racing','Reactive','Sports','Spring Break','Summer','Switch It Up','TikTok & Shorts Friendly',"Valentine's Day",'VTuber']};
+{const cols=document.getElementById('cols'),colbtn=document.getElementById('colbtn'),chev='<img class="chev" src="assets/home/dropdown.svg" width="14" height="14" alt="">';
+for(const[g,items]of Object.entries(COLS)){const h=document.createElement('a');h.href='#';h.className='cg open';h.setAttribute('aria-expanded','true');h.innerHTML=g+chev;
+const box=document.createElement('div');for(const t of items){const a=document.createElement('a');a.href='#';a.className='ci';a.textContent=t;box.append(a)}
+h.onclick=e=>{e.preventDefault();const o=h.classList.toggle('open');h.setAttribute('aria-expanded',o);box.hidden=!o};cols.append(h,box)}
+cols.addEventListener('click',e=>{const a=e.target.closest('a.ci');if(!a)return;e.preventDefault();cols.querySelectorAll('a.ci.sel').forEach(x=>x.classList.remove('sel'));a.classList.add('sel')});
+colbtn.onclick=e=>{e.preventDefault();const o=colbtn.classList.toggle('open');colbtn.setAttribute('aria-expanded',o);cols.hidden=!o}}
 </script></body></html>
