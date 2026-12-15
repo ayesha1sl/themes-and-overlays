@@ -302,7 +302,7 @@ const R=[
 ["Featured Overlays",["Minimalist - Transparent","Streamlabs","Minimal Vibe","Stream Pulse","Delicate","Sugar Streamfly","Pastel","PremadeGFX","Silver Moon","Sugar Streamfly","Dark Liquid","FragileGFX","Simple Green","WightVisuals","Sunflower","Sugar Streamfly"]],
 ["TikTok & Shorts Friendly",["Pixel","Tactical Lion Designs","Cyber Nights","FragileGFX","Lofi Chill Nights","Hexeum","Sakura Lofi","SylphVisuals","Lofi Desk","Kudos","Lofi Vibes","FragileGFX","Pixel Japan","FragileGFX","Lofi City","Hexeum"]]];
 const AI=new Set(["Nocturne","Delicate","Sakura Lofi"]); // cards marked with the AI icon on the Reactive Sources page
-const WIDGETS=["Alert Box","Game Pulse","Game Event Counters|new","Game Event Goals|new","Goals","Event List","Tip Jar","Viewer Count","Credits","Donation Ticker","Chat Box","Spin Wheel"].map(w=>w.split('|'));
+const WIDGETS=["Alert Box","Game Pulse","Goals","Event List","Tip Jar","Viewer Count","Credits","Donation Ticker","Chat Box","Spin Wheel"].map(w=>w.split('|'));
 const RTYPES=["Game Events Counter","Game Pulse","Game Events Goals","Automations"];
 
 // ---------- shared builders ----------
@@ -339,9 +339,9 @@ const home=document.getElementById('v-home');
 r0.innerHTML=[["g0","Pixel","Free"],["g1","Retro Lofi","Free"],["g2","Tempest v2","Ultra"],["g3","Streak","Free"],["g4","DROID","Free"],["g5","Polar Lights","some1new"],["g5","Polar Lights","some1new"]].map(c=>rcard(c,'#home')).join('');
 rows.innerHTML=R.map((x,i)=>hrow(x,i,'#home')).join('');
 // placeholder data: give each card 3 widget types so "Included widgets" has something to match
-[...home.querySelectorAll('.rc,.hc')].forEach((c,k)=>c.dataset.w=[k%12,(k*5+3)%12,(k*7+1)%12].map(i=>WIDGETS[i][0]).join('|'));
+[...home.querySelectorAll('.rc,.hc')].forEach((c,k)=>c.dataset.w=[k,k*5+3,k*7+1].map(i=>i%WIDGETS.length).map(i=>WIDGETS[i][0]).join('|'));
 multi(ddInc,WIDGETS.map(w=>w.join('|')),'All');
-single(ddType,["All","Overlays","Alerts","Widget Themes"]); // placeholder options
+single(ddType,["All","Overlays","Reactive Sources","Automations","Alerts","Widget Themes"]);
 single(ddSort,["Most relevant","Trending","Most recent","Most popular"]);
 setVal(ddSort,'Most popular');setVal(ddType,'All');
 ddInc.addEventListener('ddchange',()=>applyHome());
