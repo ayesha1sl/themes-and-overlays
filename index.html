@@ -1,0 +1,457 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Streamlabs Themes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font:14px/1.5 Roboto,sans-serif;background:#17242d;color:#fff}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0}
+.top{height:80px;display:flex;align-items:center;padding:0 24px;background:#17242d;border-bottom:1px solid #2b383f;position:sticky;top:0;z-index:5}
+.car{width:16px;height:16px;display:flex;align-items:center;justify-content:center}.car img{display:block}
+.top .menu{display:flex;flex:1;margin-left:32px}.top .menu button{background:none;color:#fff;font-weight:500;padding:8px 16px;display:flex;gap:4px;align-items:center}
+.top .dash{margin-right:16px;font-weight:500}.dl{background:#80f5d2;color:#09161d;font-weight:500;height:41px;padding:0 16px;border-radius:4px}
+.wrap{display:flex}
+aside{width:240px;flex-shrink:0;background:#2b383f;padding:16px;position:sticky;top:80px;height:calc(100vh - 80px);display:flex;flex-direction:column}
+aside a{display:flex;gap:8px;align-items:center;padding:8px;line-height:1.5;border-radius:6px;color:#bdc2c4;font-weight:500}aside a:hover{background:#37444b}aside a.on{color:#fff}aside a.on>img:first-child{filter:brightness(0) invert(1)}
+aside .new{color:#c57bff}aside .chev{margin-left:auto}aside .fb{margin-top:auto}
+main{flex:1;min-width:0}
+[hidden]{display:none!important}
+.sub{color:#91979a;padding:24px 32px}
+.track{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 32px;gap:16px}.track::-webkit-scrollbar{display:none}
+/* banner (Home) */
+.banner{background:#09161d;border-radius:12px;display:flex;justify-content:space-between;overflow:hidden;position:relative;height:216px}
+.banner .txt{width:772px;padding:24px;position:relative;display:flex;flex-direction:column;justify-content:center;flex-shrink:0}
+.banner h2,.crs h2{font-size:20px;font-weight:500;display:flex;gap:8px;align-items:center}.banner p,.crs p{margin-top:24px;white-space:nowrap}
+.banner .star{position:absolute;right:-221px;bottom:-100px}
+.btns{display:flex;gap:16px;margin-top:24px;position:relative}
+.btns button{height:40px;padding:0 9px;border-radius:4px;font-weight:500;background:none;color:#fff}.btns .w{background:#fff;color:#000}
+.banner .vid{width:384px;height:216px;object-fit:cover;flex-shrink:0;border-radius:0 12px 12px 0}
+.banner.tall{height:258px}.banner.tall .vid{height:258px;object-position:top}
+/* carousel (Reactive Sources) */
+.crs{background:#09161d;border-radius:12px;height:245px;display:flex;gap:8px;overflow:hidden;position:relative}
+.crs .arw{flex-shrink:0;padding:0 8px;display:flex;align-items:center;background:none;line-height:0}.crs .arw.r img{transform:rotate(180deg)}
+.crs .txt{flex:1;min-width:0;padding:24px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.crs .star{position:absolute;bottom:-96px;right:157px;width:289px;height:250px}
+.crs .pic{width:384px;height:245px;object-fit:cover;flex-shrink:0}
+.dots{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:7.86px}
+.dots button{width:8px;height:8px;border-radius:50%;background:#4f5e65;padding:0}.dots button.on{background:#fff}
+/* page top + filter bar */
+.hm-top{display:flex;flex-direction:column;gap:32px;padding:32px}
+.hm-top h1{font-size:20px;line-height:30px;font-weight:500}
+.fbar{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.srch{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid #4f5e65}
+.srch input{background:none;border:0;outline:0;color:#fff;font:14px Roboto,sans-serif;width:180px}.srch input::placeholder{color:#bdc2c4}
+.fld{display:flex;flex-direction:column;gap:8px;width:176px}.fld>span{font-size:12px;line-height:normal;color:#bdc2c4}
+.sw{width:171px;height:41px;overflow:hidden;position:relative}.sw img{position:absolute;left:0;top:-22.22%;width:100%;height:138.89%}
+.sw.sm{width:150px;height:36px}
+.dd{position:relative}
+.dd-btn{display:flex;align-items:center;gap:10px;width:100%;background:#4f5e65;color:#fff;border:2px solid transparent;border-radius:4px;padding:10px;font:14px/normal Roboto,sans-serif;text-align:left}
+.dd-btn b{flex:1;min-width:0;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd-btn::after{content:"";width:14px;height:14px;flex-shrink:0;background:url(assets/home/dropdown.svg)}
+.dd.open .dd-btn{border-color:#fff}
+.dd-menu{position:absolute;top:calc(100% + 8px);left:0;z-index:20;min-width:100%;width:max-content;max-height:364px;overflow-y:auto;background:#09161d;border-radius:4px;box-shadow:0 4px 8px #09161d14;padding:0 4px;scrollbar-width:thin}
+.dd-it{display:flex;align-items:center;gap:8px;width:100%;height:40px;padding:0 8px;border-radius:4px;background:none;color:#fff;font:14px/normal Roboto,sans-serif;text-align:left;cursor:pointer;white-space:nowrap}
+.dd-it:hover,.dd-it.sel{background:#17242d}
+.dd-it input{appearance:none;-webkit-appearance:none;width:16px;height:16px;flex-shrink:0;border:1.5px solid #bdc2c4;border-radius:2px;margin:0;cursor:pointer}
+.dd-it input:checked{border:0;background:url(assets/rs/check.svg)}
+.dd-it .new{color:#c57bff;font-weight:500}
+.rst{background:#4f5e65;color:#fff;font-weight:500;line-height:normal;padding:12px;min-width:80px;border-radius:4px}
+/* sections + cards */
+.hh{display:flex;justify-content:space-between;align-items:center;padding:0 32px}.hh b{font-size:20px;font-weight:500;line-height:1.5}
+.hh a{color:#bdc2c4;font-weight:600;display:flex;gap:6px;align-items:center}.hh a img{transform:rotate(180deg)}
+.hrec{background:#000;padding:16px 0 32px;display:flex;flex-direction:column;gap:16px}
+.hrec h3{font-size:32px;font-weight:500;line-height:1.5;padding:0 32px}.hrec .hh.sm b{font-size:16px;line-height:normal}
+.scr{position:relative}.scr::after{content:"";position:absolute;top:0;right:0;bottom:0;width:8%;background:linear-gradient(270deg,#17242d 19.6%,#17242d00);pointer-events:none}
+.scr .nx{position:absolute;right:16px;top:50%;transform:translateY(-50%) rotate(-90deg);background:none;z-index:1;padding:4px;line-height:0}
+.rc{flex:0 0 232px;border-radius:8px;overflow:hidden;background:#2b383f;transition:transform .15s}.rc:hover,.hc:hover{transform:translateY(-3px)}
+.rc>img{width:232px;height:129px;object-fit:cover;display:block}.rc .info{height:66px;padding:8px;display:flex;flex-direction:column;gap:8px}
+.rc .n{display:flex;gap:8px;align-items:center;font-weight:500;white-space:nowrap}.rc .by{color:#91979a;font-size:12px;line-height:1.5}
+.rows{display:flex;flex-direction:column;gap:16px;padding:24px 0 16px}
+.hrow{display:flex;flex-direction:column;gap:16px;padding-bottom:16px}
+.hrow .hh b{font-size:16px;line-height:normal}.hrow .hh a{font-weight:400;gap:8px}.hrow .hh a img{transform:none}
+.hrow .track{gap:20px}
+.hc{flex:0 0 216.7px;background:#2b383f;border-radius:8px;overflow:hidden;box-shadow:0 4px 8px #09161d3d;transition:transform .15s}
+.hc>img{width:100%;height:118px;object-fit:cover;display:block;background:#1e2a30}
+.hc .n{display:flex;gap:8px;align-items:center;padding:12px 12px 0;white-space:nowrap;line-height:20px}.hc .by{color:#91979a;line-height:20px;padding:4px 12px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+footer{background:#000;display:flex;gap:16px;padding:80px}footer>div{flex:1}
+footer h4{font:32px/1.3 Inter,sans-serif;background:linear-gradient(160deg,#2de8b0 25%,#cbe953 60%,#ffab48 80%,#ff5151 97%);-webkit-background-clip:text;color:transparent;margin-bottom:16px}
+footer p{font-size:20px;font-weight:500;margin-bottom:33px}footer button{background:#fff;color:#000;border-radius:32px;padding:16px 48px;font-size:16px;font-weight:500;display:flex;gap:8px;align-items:center}
+footer .img{position:relative}footer .img img{width:100%;min-width:450px;display:block}footer .img::after{content:"";position:absolute;inset:0 0 0 80%;background:linear-gradient(267deg,#000 2%,transparent 98%)}
+/* inventory grid (Figma 6821-24572) */
+.igrid{display:flex;flex-wrap:wrap;gap:16px;padding:24px 32px 64px}
+/* inventory empty state (Figma 6886-74614) */
+.iempty{display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px 0 64px;text-align:center}
+.iart{position:relative;width:456px;height:327px}.iart>*{position:absolute}
+.iart .v{left:0;top:0;width:456px;height:257px;border-radius:8px;object-fit:cover}
+.iart .c{left:27px;top:186px;width:403px;height:141px;border-radius:8px;object-fit:cover}
+.iart span{font-weight:300;color:#fff;line-height:normal;text-align:left}
+.iart .t1{left:278px;top:22px;width:127px;font-size:27.8px;transform:rotate(2.25deg)}
+.iart .t2{left:341px;top:206px;width:104px;font-size:19.7px;transform:rotate(2.87deg)}
+.iart .t3{left:20px;top:207px;width:58px;font-size:19.7px;transform:rotate(-6.78deg)}
+.iart .a3{left:235px;top:29px;width:34px;height:32px;transform:scaleY(-1) rotate(9.98deg)}
+.iart .a1{left:411px;top:227px;width:15px;height:22px;transform:scaleY(-1) rotate(169.91deg)}
+.iart .a2{left:34px;top:233px;width:10px;height:19px;transform:scaleY(-1) rotate(180deg)}
+.iempty b{font-size:16px;font-weight:500;line-height:normal}.iempty p{color:#91979a;line-height:1.5}
+/* owned-bundle menu (Figma 6814-19808) */
+.dact{position:relative}
+.dmenu{position:absolute;top:calc(100% + 8px);right:0;z-index:20;width:204px;background:#09161d;border-radius:4px;box-shadow:0 4px 8px #09161d14;padding:4px 0}
+.dmenu button{display:flex;gap:8px;align-items:center;width:100%;height:40px;padding:0 12px;background:none;color:#fff;font-size:14px;text-align:left}
+.dmenu button:hover{background:#17242d}.dmenu .rm{font-weight:500}
+#v-details.owned .by u{text-decoration:none;font-weight:400}#v-details.owned .by img{display:none}
+/* ---------- bundle details (Figma 6784-141012) ---------- */
+#v-details{padding:32px 32px 64px;display:flex;flex-direction:column;gap:24px}
+.back{align-self:flex-start;display:flex;gap:8px;align-items:center;height:32px;padding:0 8px;background:#4f5e65;border-radius:4px;color:#fff;font-weight:500;line-height:normal}
+.dhead{display:flex;gap:16px;align-items:center}
+.dhead .av{width:64px;height:64px;border-radius:50%;background:#2b383f;box-shadow:0 4px 8px #09161d3d;flex-shrink:0}
+.dhead .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.dhead h1{font-size:20px;font-weight:500;line-height:1.5;color:#e3e8eb}
+.dmeta{display:flex;gap:16px;align-items:center;color:#bdc2c4;line-height:1.5}.dmeta u{font-weight:500}
+.dmeta .by,.dmeta .games{display:flex;gap:8px;align-items:center;background:none;color:inherit;font:inherit}
+.dact{display:flex;gap:8px}
+.btn{background:#4f5e65;color:#fff;font-weight:500;line-height:normal;padding:12px;min-width:80px;border-radius:4px}
+.btn.teal{background:#80f5d2;color:#09161d}.btn.ico{min-width:0;height:41px;display:flex;align-items:center}
+.tev{display:flex;gap:16px;align-items:center}.tev b{font-size:16px;font-weight:500;line-height:normal}
+.tev .btn.hit{background:#80f5d2;color:#09161d}
+.gal{display:flex;gap:32px;height:624px}
+.gal .main{flex:1;min-width:0;height:100%;object-fit:cover;border-radius:8px}
+.thumbs{width:320px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:16px;overflow-y:auto;padding-right:8px}
+.thumbs::-webkit-scrollbar{width:8px}.thumbs::-webkit-scrollbar-thumb{background:#4f5e65;border-radius:4px}
+.thumbs button{flex-shrink:0;width:280px;height:154px;border-radius:8px;border:2px solid transparent;padding:0;background:none;overflow:hidden}
+.thumbs button.on{border-color:#e3e8eb}.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+/* install modal (Figma 6930-93282) */
+.ov{position:fixed;inset:0;z-index:50;background:#09161dcc;backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center}
+.mdl{width:600px;background:#17242d;border-radius:8px;box-shadow:0 4px 8px #09161d3d;position:relative;overflow:hidden}
+.mdl .x{position:absolute;top:16px;right:16px;padding:4px;background:none;line-height:0}
+.mdl .bd{padding:32px 32px 24px;max-height:352px;overflow-y:auto}
+.mdl .bd::-webkit-scrollbar{width:8px}.mdl .bd::-webkit-scrollbar-thumb{background:#4f5e65;border-radius:4px}
+.mdl h2{font-size:20px;font-weight:500;line-height:1.5}.mdl .lead{color:#bdc2c4;line-height:1.5;margin:16px 0}
+.mdl .cols{display:flex;justify-content:space-between;align-items:flex-start}
+.opts{display:flex;flex-direction:column;gap:8px;width:259px}
+.opts label{display:flex;gap:16px;align-items:center;line-height:1.5;white-space:nowrap;cursor:pointer}
+.opts .grp>label:first-child{gap:6px}.opts .note{font-size:12px;color:#bdc2c4;padding-left:32px;line-height:1.2;margin-bottom:6px}
+.opts .sub2{display:flex;flex-direction:column;gap:6px;padding-left:31px;margin-top:6px}
+.opts input{appearance:none;-webkit-appearance:none;width:16px;height:16px;flex-shrink:0;margin:0;cursor:pointer}
+.opts input[type=checkbox]{border:1.5px solid #bdc2c4;border-radius:2px}.opts input[type=checkbox]:checked{border:0;background:url(assets/rs/check.svg)}
+.opts input[type=radio]{background:url(assets/det/radio-off.svg)}.opts input[type=radio]:checked{background:url(assets/det/radio-on.svg)}
+.opts input:disabled,.opts input:disabled+span{opacity:.4;cursor:default}
+.mdl .pv{width:256px;height:166px;border-radius:8px;object-fit:cover;margin-top:35px}
+.mdl .ft{background:#09161d;height:63px;display:flex;justify-content:flex-end;align-items:center;gap:16px;padding:0 16px}
+/* browser "open app" prompt (Figma 6930-93879) */
+.bp{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:60;width:480px;background:#fff;color:#1f1f1f;border-radius:0 0 14px 14px;box-shadow:0 4px 16px #0006;padding:22px 16px 18px;font-size:12px}
+.bp h3{font-size:15px;font-weight:500;margin-bottom:16px}.bp p{margin-bottom:14px}.bp label{display:flex;gap:8px;align-items:center}
+.bp .bb{display:flex;justify-content:flex-end;gap:10px;margin-top:26px}
+.bp button{border-radius:24px;padding:10px 16px;font-size:12px;font-weight:500}
+.bp .op{background:#fde3c4;color:#4a2c00}.bp .cn{background:#6b3e00;color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 4px #6b3e00}
+</style></head><body>
+<header class="top"><a href="#"><img src="assets/logo.svg" width="190" height="32" alt="Streamlabs"></a>
+<nav class="menu"><button>Products<i class="car"><img src="assets/carot.svg" width="8" height="5" alt=""></i></button><button>Resources<i class="car"><img src="assets/carot.svg" width="8" height="5" alt=""></i></button></nav>
+<a class="dash" href="#">Dashboard</a><button class="dl">Download Desktop</button></header>
+<div class="wrap">
+<aside>
+<a class="on" href="#home" data-view="home"><img src="assets/nav/home.svg" width="14" height="14" alt="">Home</a>
+<a href="#reactive" data-view="reactive"><img src="assets/nav/ai.svg" width="14" height="14" alt="">Reactive Sources <span class="new">New</span></a>
+<a href="#alert" data-view="alert"><img src="assets/nav/alert-box.svg" width="14" height="14" alt="">Alert Box</a>
+<a href="#inventory" data-view="inventory"><img src="assets/nav/save.svg" width="14" height="14" alt="">Inventory</a>
+<a href="#"><img src="assets/overview.svg" width="14" height="14" alt="">Collections<img class="chev" src="assets/home/dropdown.svg" width="14" height="14" alt=""></a>
+<a class="help" href="#"><img src="assets/question.svg" width="14" height="14" alt="">Help/Guides<img src="assets/popout.svg" width="14" height="14" alt=""></a>
+<a class="fb" href="#"><img src="assets/community.svg" width="14" height="14" alt="">Share Feedback</a>
+</aside>
+<main>
+<!-- ===== Reactive Sources ===== -->
+<div id="v-reactive" hidden>
+<div class="hm-top">
+<h1>Reactive Sources</h1>
+<section class="crs" id="crs">
+<button class="arw" data-step="-1" aria-label="Previous"><img src="assets/rs2/prev.svg" width="23.59" height="23.59" alt=""></button>
+<div class="txt"><h2><img src="assets/spark.svg" width="20" height="20" alt=""><span></span></h2><p></p>
+<img class="star" src="assets/rs2/star.svg" alt="">
+<div class="btns"><button class="w"></button><button onclick="crs.remove()">Dismiss</button></div></div>
+<img class="pic" alt="">
+<button class="arw r" data-step="1" aria-label="Next"><img src="assets/rs2/next.svg" width="23.59" height="23.59" alt=""></button>
+<div class="dots"></div>
+</section>
+<form class="fbar" id="rbar" onsubmit="return false">
+<label class="srch"><img src="assets/home/search.svg" width="14" height="14" alt=""><input id="rq" type="search" placeholder="Search title, keyword, etc."></label>
+<div class="sw sm"><img src="assets/home/colors.png" alt="Color swatches"></div>
+<div class="fld dd" id="ddRType"><span>Reactive Type</span><button type="button" class="dd-btn"><b>All</b></button><div class="dd-menu" hidden></div></div>
+<div class="fld dd multi" id="ddGame"><span>Specific Game</span><button type="button" class="dd-btn"><b>All Games</b></button><div class="dd-menu" hidden></div></div>
+<div class="fld dd" id="ddLang"><span>Language</span><button type="button" class="dd-btn"><b>Select</b></button><div class="dd-menu" hidden></div></div>
+<div class="fld dd multi" id="ddPlat"><span>Platform</span><button type="button" class="dd-btn"><b>All</b></button><div class="dd-menu" hidden></div></div>
+</form></div>
+<section class="hrec"><h3>Recommended for you</h3><div class="hh sm"><b>Trending in games</b><a href="#reactive">See All <img src="assets/rs/arrow.svg" width="14" height="14" alt=""></a></div><div class="scr"><div class="track" id="rs0"></div><button class="nx" aria-label="Scroll right"><img src="assets/home/down.svg" width="14" height="14" alt=""></button></div></section>
+<div class="rows" id="rsrows"></div>
+<p id="rsempty" class="sub" hidden>No reactive sources match your filters.</p>
+</div>
+<!-- ===== Alert Box (Figma 6806-189818) ===== -->
+<div id="v-alert" hidden>
+<div class="hm-top">
+<h1>Alert Box</h1>
+<section class="banner tall" id="abbanner"><div class="txt">
+<h2><img src="assets/spark.svg" width="20" height="20" alt="">Meet your Alert Box!</h2>
+<p>Show alerts for tips, follows, subs, &amp; more — now with reactive alerts powered by Streamlabs AI.</p>
+<img class="star" src="assets/star.svg" width="250" height="250" alt="">
+<div class="btns"><button class="w">Explore</button><button onclick="abbanner.remove()">Dismiss</button></div></div>
+<img class="vid" src="assets/ab/banner.png" alt=""></section>
+<form class="fbar" id="abar" onsubmit="return false">
+<label class="srch"><img src="assets/home/search.svg" width="14" height="14" alt=""><input id="aq" type="search" placeholder="Search title, keyword, etc."></label>
+<div class="fld"><span>Preferred Colors</span><div class="sw"><img src="assets/home/colors.png" alt="Color swatches"></div></div>
+<div class="fld dd" id="ddASort"><span>Sort by</span><button type="button" class="dd-btn"><b>Most popular</b></button><div class="dd-menu" hidden></div></div>
+<button type="reset" class="rst">Reset Filters</button>
+</form></div>
+<section class="hrec"><div class="hh sm"><b>Recommended for you</b><a href="#alert">See All <img src="assets/rs/arrow.svg" width="14" height="14" alt=""></a></div><div class="scr"><div class="track" id="ab0"></div><button class="nx" aria-label="Scroll right"><img src="assets/home/down.svg" width="14" height="14" alt=""></button></div></section>
+<div class="rows" id="abrows"></div>
+<p id="abempty" class="sub" hidden>No alert box themes match your search.</p>
+</div>
+<!-- ===== Inventory (Figma 6821-24572) ===== -->
+<div id="v-inventory" hidden>
+<div class="hm-top">
+<h1>Inventory</h1>
+<form class="fbar" id="ibar" onsubmit="return false">
+<label class="srch"><img src="assets/home/search.svg" width="14" height="14" alt=""><input id="iq" type="search" placeholder="Search title, keyword, etc."></label>
+<div class="fld"><span>Preferred Colors</span><div class="sw"><img src="assets/home/colors.png" alt="Color swatches"></div></div>
+<div class="fld dd" id="ddIType"><span>Type</span><button type="button" class="dd-btn"><b>All</b></button><div class="dd-menu" hidden></div></div>
+<button type="reset" class="rst">Reset Filters</button>
+</form></div>
+<div class="igrid" id="igrid"></div>
+<p id="inomatch" class="sub" hidden>No items in your inventory match your filters.</p>
+<div class="iempty" id="iempty" hidden>
+<div class="iart" aria-hidden="true"><img class="v" src="assets/inv/victory.png" alt=""><img class="c" src="assets/inv/counter.png" alt="">
+<span class="t1">track your wins!</span><img class="a3" src="assets/inv/arrow3.svg" alt=""><span class="t2">count your deaths</span><span class="t3">kill tracker</span>
+<img class="a1" src="assets/inv/arrow1.svg" alt=""><img class="a2" src="assets/inv/arrow2.svg" alt=""></div>
+<b>Nothing here yet</b><p>Save reactive sources, bundles, or automations while browsing for later.</p>
+<a class="btn teal" href="#home">Browse Library</a></div>
+</div>
+<!-- ===== Home ===== -->
+<div id="v-home">
+<div class="hm-top">
+<section class="banner" id="banner"><div class="txt">
+<h2><img src="assets/spark.svg" width="20" height="20" alt="">Meet the Game Pulse Widget!</h2>
+<p>Gameplay-powered widget that live reacts to your biggest on-stream gaming moments such as win streaks and kills.</p>
+<img class="star" src="assets/star.svg" width="250" height="250" alt="">
+<div class="btns"><button class="w">Explore</button><button onclick="banner.remove()">Dismiss</button></div></div>
+<img class="vid" src="assets/banner.png" alt=""></section>
+<form class="fbar" id="fbar" onsubmit="return false">
+<label class="srch"><img src="assets/home/search.svg" width="14" height="14" alt=""><input id="q" type="search" placeholder="Search title, keyword, etc."></label>
+<div class="fld"><span>Preferred Colors</span><div class="sw"><img src="assets/home/colors.png" alt="Color swatches"></div></div>
+<div class="fld dd" id="ddType"><span>Type</span><button type="button" class="dd-btn"><b>All</b></button><div class="dd-menu" hidden></div></div>
+<div class="fld dd multi" id="ddInc"><span>Included widgets</span><button type="button" class="dd-btn"><b>All</b></button><div class="dd-menu" hidden></div></div>
+<div class="fld dd" id="ddSort"><span>Sort by</span><button type="button" class="dd-btn"><b>Most popular</b></button><div class="dd-menu" hidden></div></div>
+<button type="reset" class="rst">Reset Filters</button>
+</form></div>
+<section class="hrec"><div class="hh"><b>Recommended for you</b><a href="#home">See All <img src="assets/rs/arrow.svg" width="14" height="14" alt=""></a></div><div class="scr"><div class="track" id="r0"></div><button class="nx" aria-label="Scroll right"><img src="assets/home/down.svg" width="14" height="14" alt=""></button></div></section>
+<div class="rows" id="rows"></div>
+<p id="hempty" class="sub" hidden>No themes match your search.</p>
+<footer><div><h4>Thousands of stream overlays,<br>webcam frames, BRB scenes, and<br>more for your live stream.</h4>
+<p>Stream overlays for Twitch, YouTube, and beyond by top artists.<br>Install with a click in Streamlabs Desktop or in OBS using the<br>Streamlabs Plugin.</p>
+<button><img src="assets/search-dark.svg" width="16" height="16" alt="">Keep Browsing</button></div>
+<div class="img"><img src="assets/footer.png" alt=""></div></footer>
+</div></main></div>
+<!-- ===== Bundle details (no sidebar) ===== -->
+<div id="v-details" hidden>
+<button class="back" id="dback"><img src="assets/det/back.svg" width="14" height="10" alt=""><span>Back</span></button>
+<div class="dhead"><img class="av" src="assets/det/avatar.png" alt="Imagine">
+<div class="info"><h1 id="dtitle">Snowflakes</h1>
+<div class="dmeta"><a class="by" href="#">by <u>Imagine</u><img src="assets/det/popout.svg" width="14" height="14" alt=""></a><span>12 installs</span><span>8 items in bundle</span><button class="games" type="button"><u>52 dynamic games</u><img src="assets/home/dropdown.svg" width="14" height="14" alt=""></button></div></div>
+<div class="dact"><button class="btn teal" id="dinstall">Select &amp; Install</button><button class="btn teal" id="dscene" hidden>Add to Scene</button><button class="btn ico" id="dmore" aria-label="More options"><img src="assets/det/more.svg" width="14" height="14" alt=""></button>
+<div class="dmenu" id="dmenu" hidden><button id="dshare"><img src="assets/inv/link.svg" width="14" height="14" alt=""><span>Share Link</span></button><button class="rm" id="dremove" hidden><img src="assets/inv/remove.svg" width="14" height="14" alt="">Remove from Collections</button></div></div></div>
+<div class="tev"><b>Test Game Events:</b><button class="btn">Elimination</button><button class="btn">Death</button><button class="btn">Defeat</button><button class="btn">Victory</button></div>
+<div class="gal"><img class="main" id="dmain" src="assets/det/f0.png" alt="">
+<div class="thumbs" id="dthumbs"></div></div>
+</div>
+<!-- install modal -->
+<div class="ov" id="imodal" hidden><div class="mdl" role="dialog" aria-modal="true" aria-labelledby="ititle">
+<button class="x" data-close aria-label="Close"><img src="assets/det/close.svg" width="10" height="9" alt=""></button>
+<div class="bd"><h2 id="ititle">Included in this collection:</h2>
+<p class="lead">This collection has multiple components. Which of the following would you like to install?</p>
+<div class="cols"><div class="opts">
+<div class="grp"><label><input type="checkbox" id="iov" checked><span>Overlays (Live Scenes, BRB, etc.)*</span></label><div class="note">*Requires Streamlabs Desktop</div>
+<div class="sub2"><label><input type="radio" name="iori" checked><span>Vertical and Horizontal</span></label><label><input type="radio" name="iori"><span>Horizontal Only</span></label></div></div>
+<div class="grp"><label><input type="checkbox" id="ira" checked><span>Reactive Assets</span></label>
+<div class="sub2" id="irasub"><label><input type="checkbox" checked><span>Kill Counter</span></label><label><input type="checkbox" checked><span>Kill Streak Meter</span></label><label><input type="checkbox" checked><span>Headshot Flash</span></label><label><input type="checkbox" checked><span>Stream Pet</span></label></div></div>
+<label><input type="checkbox" checked><span>Alert Box</span></label><label><input type="checkbox" checked><span>Chat Box</span></label><label><input type="checkbox" checked><span>Donation Goal</span></label><label><input type="checkbox" checked><span>Tip Jar</span></label>
+</div><img class="pv" src="assets/det/preview.png" alt=""></div></div>
+<div class="ft"><button class="btn" data-close>Cancel</button><button class="btn" id="iobs" data-close>Add to OBS Plugin</button><button class="btn teal" id="idesk">Add to Streamlabs Desktop</button></div>
+</div></div>
+<!-- browser prompt shown after "Add to Streamlabs Desktop" -->
+<div class="bp" id="bprompt" role="dialog" hidden><h3>Open Streamlabs Desktop?</h3><p>https://streamlabs.com wants to open this application.</p>
+<label><input type="checkbox">Always allow streamlabs.com to open links of this type in the associated app</label>
+<div class="bb"><button class="op" id="bopen">Open Streamlabs Desktop</button><button class="cn" id="bcancel">Cancel</button></div></div>
+<script>
+// ---------- shared data ----------
+// [title, [name, author, ...]]; row r uses thumbnails assets/t{r*8+i}.png
+const R=[
+["Grand Theft Auto",["Polar Lights","Kron","Nocturne","SylphVisuals","Honey Bee","BantStudio","Christmas Wreath","Kron","Dark Miami","BantStudio","Santa´s Room","Kron","Sunset Heat","SylphVisuals","Gingerbread Room","Kron"]],
+["Featured Overlays",["Minimalist - Transparent","Streamlabs","Minimal Vibe","Stream Pulse","Delicate","Sugar Streamfly","Pastel","PremadeGFX","Silver Moon","Sugar Streamfly","Dark Liquid","FragileGFX","Simple Green","WightVisuals","Sunflower","Sugar Streamfly"]],
+["TikTok & Shorts Friendly",["Pixel","Tactical Lion Designs","Cyber Nights","FragileGFX","Lofi Chill Nights","Hexeum","Sakura Lofi","SylphVisuals","Lofi Desk","Kudos","Lofi Vibes","FragileGFX","Pixel Japan","FragileGFX","Lofi City","Hexeum"]]];
+const AI=new Set(["Nocturne","Delicate","Sakura Lofi"]); // cards marked with the AI icon on the Reactive Sources page
+const WIDGETS=["Alert Box","Game Pulse","Game Event Counters|new","Game Event Goals|new","Goals","Event List","Tip Jar","Viewer Count","Credits","Donation Ticker","Chat Box","Spin Wheel"].map(w=>w.split('|'));
+const RTYPES=["Game Events Tracker","Full Animation Effect","Counter","Alert Counter","Pets","Game Events Goals","Automations"];
+
+// ---------- shared builders ----------
+const rcard=([img,n,by],href,icon="assets/nav/home.svg")=>`<a class="rc" href="${href==='#owned'?href:'#details'}" data-name="${n}"><img src="${img.includes('/')?img:`assets/rs/${img}.png`}" alt=""><div class="info"><div class="n"><img src="${icon}" width="14" height="14" alt="">${n}</div><div class="by">by ${by}</div></div></a>`;
+// icon: card icon (default theme.svg); imgs: thumbnail overrides keyed by card index
+const hrow=([t,c],r,href,ai,icon,imgs={})=>{let h='';for(let i=0;i<c.length;i+=2)h+=`<a class="hc" href="#details" data-name="${c[i]}"><img src="${imgs[i/2]||`assets/t${(r+1)*8+i/2}.png`}" alt=""><div class="n"><img src="${icon||`assets/${ai&&AI.has(c[i])?'rs2/ai':'theme'}.svg`}" width="14" height="14" alt="">${c[i]}</div><div class="by">by ${c[i+1]}</div></a>`;
+return `<div class="hrow"><div class="hh"><b>${t}</b><a href="${href}">See all <img src="assets/home/seeall.svg" width="16" height="16" alt=""></a></div><div class="scr"><div class="track">${h}</div><button class="nx" aria-label="Scroll right"><img src="assets/home/down.svg" width="14" height="14" alt=""></button></div></div>`};
+document.addEventListener('click',e=>{const b=e.target.closest('.nx');if(b)b.previousElementSibling.scrollBy({left:600,behavior:'smooth'})});
+
+// ---------- shared dropdowns ----------
+const single=(dd,opts)=>{dd.querySelector('.dd-menu').innerHTML=opts.map(o=>`<button type="button" class="dd-it" data-v="${o}">${o}</button>`).join('')};
+const setVal=(dd,v)=>{dd.dataset.v=v;dd.querySelector('.dd-btn b').textContent=v;dd.querySelectorAll('.dd-it').forEach(i=>i.classList.toggle('sel',i.dataset.v===v))};
+// checkbox dropdown: allLabel (optional) adds an "All" box that clears the others; dd.dataset.v holds the picks joined by |
+const multi=(dd,opts,allLabel)=>{
+dd.querySelector('.dd-menu').innerHTML=(allLabel?`<label class="dd-it"><input type="checkbox" value="" class="all" checked><span>${allLabel}</span></label>`:'')+
+opts.map(o=>{const[w,n]=o.split('|');return`<label class="dd-it"><input type="checkbox" value="${w}"><span>${w}</span>${n?'<span class="new">New</span>':''}</label>`}).join('');
+const btn=dd.querySelector('.dd-btn b'),empty=btn.textContent;dd.dataset.v='';
+dd.reset=()=>{dd.querySelectorAll('input').forEach(b=>b.checked=b.classList.contains('all'));dd.dataset.v='';btn.textContent=empty};
+dd.addEventListener('change',e=>{const all=dd.querySelector('.all'),boxes=[...dd.querySelectorAll('input:not(.all)')];
+if(all){if(e.target===all){if(all.checked)boxes.forEach(b=>b.checked=false);else all.checked=true}  // can't untick "All" directly
+else all.checked=!boxes.some(b=>b.checked)}
+const v=boxes.filter(b=>b.checked).map(b=>b.value);dd.dataset.v=v.join('|');
+btn.textContent=!v.length?empty:v.length===1?v[0]:`${v.length} selected`;dd.dispatchEvent(new Event('ddchange',{bubbles:true}))})};
+const closeAll=except=>document.querySelectorAll('.dd.open').forEach(d=>{if(d!==except){d.classList.remove('open');d.querySelector('.dd-menu').hidden=true}});
+document.addEventListener('click',e=>{const btn=e.target.closest('.dd-btn');
+if(btn){const dd=btn.parentElement,open=!dd.classList.contains('open');closeAll(dd);dd.classList.toggle('open',open);dd.querySelector('.dd-menu').hidden=!open;return}
+const it=e.target.closest('button.dd-it');if(it){const dd=it.closest('.dd');setVal(dd,it.dataset.v);closeAll();dd.dispatchEvent(new Event('ddchange',{bubbles:true}));return}
+if(!e.target.closest('.dd'))closeAll()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+const score=(n,s)=>{n=n.toLowerCase();return n.startsWith(s)?0:n.split(/\W+/).some(w=>w.startsWith(s))?1:2};
+
+// ---------- Home ----------
+const home=document.getElementById('v-home');
+r0.innerHTML=[["g0","Pixel","Free"],["g1","Retro Lofi","Free"],["g2","Tempest v2","Ultra"],["g3","Streak","Free"],["g4","DROID","Free"],["g5","Polar Lights","some1new"],["g5","Polar Lights","some1new"]].map(c=>rcard(c,'#home')).join('');
+rows.innerHTML=R.map((x,i)=>hrow(x,i,'#home')).join('');
+// placeholder data: give each card 3 widget types so "Included widgets" has something to match
+[...home.querySelectorAll('.rc,.hc')].forEach((c,k)=>c.dataset.w=[k%12,(k*5+3)%12,(k*7+1)%12].map(i=>WIDGETS[i][0]).join('|'));
+multi(ddInc,WIDGETS.map(w=>w.join('|')),'All');
+single(ddType,["All","Overlays","Alerts","Widget Themes"]); // placeholder options
+single(ddSort,["Most relevant","Trending","Most recent","Most popular"]);
+setVal(ddSort,'Most popular');setVal(ddType,'All');
+ddInc.addEventListener('ddchange',()=>applyHome());
+// search + widget filter + sort (popularity/recency/trending are placeholder orderings)
+const orig=new Map([...home.querySelectorAll('.track')].map(t=>[t,[...t.children]]));
+// placeholder orderings shared by Home and Alert Box
+const sortCards=(cards,o,s)=>{const n=cards.length;let list=cards.map((c,i)=>({c,i}));
+if(o==='Most recent')list.reverse();
+else if(o==='Trending')list.sort((a,b)=>(a.i*7+3)%n-(b.i*7+3)%n);
+else if(o==='Most relevant')list.sort((a,b)=>score(a.c.dataset.name,s)-score(b.c.dataset.name,s)||a.i-b.i);
+return list.map(x=>x.c)};
+const applyHome=()=>{const s=q.value.trim().toLowerCase();
+if(s&&ddSort.dataset.v!=='Most relevant'&&!ddSort.dataset.user){setVal(ddSort,'Most relevant');ddSort.dataset.auto='1'}
+if(!s&&ddSort.dataset.auto){setVal(ddSort,'Most popular');delete ddSort.dataset.auto}
+const o=ddSort.dataset.v,types=[...ddInc.querySelectorAll('input:not(.all):checked')].map(i=>i.value);let any=0;
+for(const [t,cards] of orig){const list=sortCards(cards,o,s);t.append(...list);t.scrollLeft=0;let has=0;
+list.forEach(c=>{c.hidden=(!!s&&!c.dataset.name.toLowerCase().includes(s))||(types.length&&!types.some(w=>c.dataset.w.split('|').includes(w)));has||=!c.hidden});
+t.closest('.hrow,.hrec').hidden=!has;any||=has}hempty.hidden=any};
+// a sort the user picks while searching sticks until the search is cleared
+ddSort.addEventListener('ddchange',()=>{delete ddSort.dataset.auto;ddSort.dataset.user=q.value.trim()?'1':''});
+fbar.addEventListener('ddchange',applyHome);
+q.oninput=()=>{if(!q.value.trim())delete ddSort.dataset.user;applyHome()};
+fbar.onreset=()=>setTimeout(()=>{ddInc.reset();setVal(ddType,'All');delete ddSort.dataset.user;delete ddSort.dataset.auto;setVal(ddSort,'Most popular');closeAll();applyHome()});
+applyHome();
+
+// ---------- Alert Box ----------
+const abv=document.getElementById('v-alert'),ABI='assets/nav/alert-box.svg';
+ab0.innerHTML=[["g0","Pixel","Free · 24k installs"],["g1","Retro Lofi","Free · 24k installs"],["g2","Tempest v2","Ultra · 9k installs"],["g3","Streak","Free · 24k installs"],["g4","DROID","Free · 24k installs"],["g5","Polar Lights","some1new"],["g5","Polar Lights","some1new"]].map(c=>rcard(c,'#alert',ABI)).join('');
+// Figma's first row swaps in Dawn Widgets and a different Nocturne thumbnail
+const ABR=[["Trending in Games",["Dawn Widgets","Kron",...R[0][1].slice(2)]],R[1],R[2]];
+abrows.innerHTML=ABR.map((x,i)=>hrow(x,i,'#alert',false,ABI,i?{}:{0:'assets/ab/g0.png',1:'assets/ab/g1.png'})).join('');
+single(ddASort,["Most relevant","Trending","Most recent","Most popular"]);setVal(ddASort,'Most popular');
+const aorig=new Map([...abv.querySelectorAll('.track')].map(t=>[t,[...t.children]]));
+const applyAB=()=>{const s=aq.value.trim().toLowerCase();
+if(s&&ddASort.dataset.v!=='Most relevant'&&!ddASort.dataset.user){setVal(ddASort,'Most relevant');ddASort.dataset.auto='1'}
+if(!s&&ddASort.dataset.auto){setVal(ddASort,'Most popular');delete ddASort.dataset.auto}
+let any=0;for(const [t,cards] of aorig){const list=sortCards(cards,ddASort.dataset.v,s);t.append(...list);t.scrollLeft=0;let has=0;
+list.forEach(c=>{c.hidden=!!s&&!c.dataset.name.toLowerCase().includes(s);has||=!c.hidden});
+t.closest('.hrow,.hrec').hidden=!has;any||=has}abempty.hidden=any};
+ddASort.addEventListener('ddchange',()=>{delete ddASort.dataset.auto;ddASort.dataset.user=aq.value.trim()?'1':'';applyAB()});
+aq.oninput=()=>{if(!aq.value.trim())delete ddASort.dataset.user;applyAB()};
+abar.onreset=()=>setTimeout(()=>{delete ddASort.dataset.user;delete ddASort.dataset.auto;setVal(ddASort,'Most popular');closeAll();applyAB()});
+applyAB();
+
+// ---------- Reactive Sources ----------
+const rsv=document.getElementById('v-reactive');
+// carousel: the three banners from Figma (nodes 6806-195215, 6806-195243, 6806-195352)
+const SLIDES=[
+{t:"Real-Time Stream Reactions",p:"Bring your stream to life with overlays that react to your gameplay in real time",b:"Explore",img:"assets/rs2/slide-reactions.png"},
+{t:"Meet your Automated Match Counters",p:"Track wins, eliminations, and defeats dynamically as in-game moments happen.",b:"Explore",img:"assets/rs2/slide-counters.png"},
+{t:"Live elimination counter during gameplay",p:"Streamlabs Vision-powered reactive overlays update in real-time based on in-game events like Eliminations and more!",b:"Explore",img:"assets/rs2/slide-elim.png"}];
+let slide=0;const dots=crs.querySelector('.dots');
+dots.innerHTML=SLIDES.map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join('');
+const go=i=>{slide=(i+SLIDES.length)%SLIDES.length;const s=SLIDES[slide];
+crs.querySelector('h2 span').textContent=s.t;crs.querySelector('.txt p').textContent=s.p;crs.querySelector('.btns .w').textContent=s.b;crs.querySelector('.pic').src=s.img;
+[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===slide))};
+crs.addEventListener('click',e=>{const a=e.target.closest('.arw');if(a)go(slide+ +a.dataset.step);const d=e.target.closest('.dots button');if(d)go([...dots.children].indexOf(d))});
+go(slide);
+// cards (Reactive Type categories are placeholder assignments, not specified in Figma)
+rs0.innerHTML=[["g0","Pixel","Free · 24k installs"],["g1","Retro Lofi","Free · 24k installs"],["g2","Tempest v2","Ultra · 9k installs"],["g3","Streak","Free · 24k installs"],["g4","DROID","Free · 24k installs"],["g5","Polar Lights","some1new"],["g5","Polar Lights","some1new"]].map(c=>rcard(c,'#reactive')).join('');
+rsrows.innerHTML=R.map((x,i)=>hrow(x,i,'#reactive',true)).join('');
+[...rsv.querySelectorAll('.rc,.hc')].forEach((c,k)=>c.dataset.cat=RTYPES[(k*3)%RTYPES.length]);
+// filters (Specific Game / Language / Platform don't filter the placeholder cards yet)
+single(ddRType,["All",...RTYPES]);setVal(ddRType,'All');
+multi(ddGame,["Apex Legends","Arc Raiders","Battlefield 6","Call of Duty: Black Ops 6 & 7","Call of Duty: Warzone","Counter-Strike 2 (CS2)","Dead by Daylight","Deadlock","Fortnite","League of Legends","Marvel Rivals","Overwatch 2","Valorant","War Thunder"],'All Supported Games (Global)');
+single(ddLang,["English","Deutsch","Español","Français","Nederlands","Português","Português (Brazil)","Türkçe","Русский","日本語","简体中文 (Simplified)"]);setVal(ddLang,'English');
+multi(ddPlat,["Twitch","YouTube","Kick","Facebook","TikTok","X (Twitter)"]);
+const applyRS=()=>{const s=rq.value.trim().toLowerCase(),cat=ddRType.dataset.v;let any=0;
+rsv.querySelectorAll('.track').forEach(t=>{let has=0;
+t.querySelectorAll('.rc,.hc').forEach(c=>{c.hidden=(!!s&&!c.dataset.name.toLowerCase().includes(s))||(cat!=='All'&&c.dataset.cat!==cat);has||=!c.hidden});
+t.closest('.hrow,.hrec').hidden=!has;any||=has});rsempty.hidden=any};
+rq.oninput=applyRS;rbar.addEventListener('ddchange',applyRS);
+
+// ---------- Inventory ----------
+// starts empty; bundles are added on Select & Install. Kept in this browser only (placeholder for a real account).
+const ITYPES=["Overlays","Alerts","Widget Themes"];
+let inv=[];try{inv=JSON.parse(localStorage.getItem('sl-inv'))||[]}catch(e){}
+const saveInv=()=>{try{localStorage.setItem('sl-inv',JSON.stringify(inv))}catch(e){}};
+const renderInv=()=>{igrid.innerHTML=inv.map(c=>rcard([c.img,c.name,c.by],'#owned')).join('');
+[...igrid.children].forEach((c,k)=>c.dataset.type=ITYPES[k%3]);applyInv()};
+single(ddIType,["All",...ITYPES]);setVal(ddIType,'All');
+const applyInv=()=>{const s=iq.value.trim().toLowerCase(),t=ddIType.dataset.v;let any=0;
+[...igrid.children].forEach(c=>{c.hidden=(!!s&&!c.dataset.name.toLowerCase().includes(s))||(t!=='All'&&c.dataset.type!==t);any||=!c.hidden});
+iempty.hidden=inv.length>0;igrid.hidden=!inv.length;inomatch.hidden=!inv.length||any};
+iq.oninput=applyInv;ibar.addEventListener('ddchange',applyInv);
+ibar.onreset=()=>setTimeout(()=>{setVal(ddIType,'All');closeAll();applyInv()});
+renderInv();
+
+// ---------- Bundle details ----------
+// every card opens the same Snowflakes bundle for now (only one details design exists)
+const DTH=['f0','f1','f2','f3','f3'];
+dthumbs.innerHTML=DTH.map((f,i)=>`<button class="${i?'':'on'}" aria-label="Preview ${i+1}"><img src="assets/det/${f}.png" alt=""></button>`).join('');
+dthumbs.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...dthumbs.children].forEach(x=>x.classList.toggle('on',x===b));dmain.src=b.querySelector('img').src};
+document.querySelectorAll('.tev .btn').forEach(b=>b.onclick=()=>{b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),600)}); // stand-in for a test event
+let lastView='#home';
+dback.onclick=()=>location.hash=document.getElementById('v-details').classList.contains('owned')?'#inventory':lastView;
+// the bundle being viewed: whichever card was clicked (gallery images are the Snowflakes placeholder)
+let cur={name:'Snowflakes',img:'assets/det/f0.png',by:'Imagine'};
+document.addEventListener('click',e=>{const c=e.target.closest('a.rc,a.hc');if(!c)return;
+cur={name:c.dataset.name,img:c.querySelector('img').getAttribute('src'),by:(c.querySelector('.by')?.textContent||'').replace(/^by /,'')};dtitle.textContent=cur.name});
+const addInv=()=>{if(!inv.some(c=>c.name===cur.name)){inv.unshift({...cur});saveInv();renderInv()}};
+// owned-bundle menu
+dmore.onclick=e=>{e.stopPropagation();dmenu.hidden=!dmenu.hidden};
+document.addEventListener('click',e=>{if(!e.target.closest('.dact'))dmenu.hidden=true});
+dshare.onclick=()=>{try{navigator.clipboard.writeText(location.href.replace('#owned','#details'))}catch(e){}
+dshare.querySelector('span').textContent='Link copied';setTimeout(()=>{dshare.querySelector('span').textContent='Share Link';dmenu.hidden=true},900)};
+dremove.onclick=()=>{inv=inv.filter(c=>c.name!==cur.name);saveInv();renderInv();location.hash='#inventory'};
+dscene.onclick=()=>{bprompt.hidden=false};
+// install modal
+const openModal=()=>{imodal.hidden=false;imodal.querySelector('.bd').scrollTop=0};
+const closeModal=()=>imodal.hidden=true;
+dinstall.onclick=openModal;
+imodal.addEventListener('click',e=>{if(e.target===imodal||e.target.closest('[data-close]'))closeModal()});
+iov.onchange=()=>imodal.querySelectorAll('[name=iori]').forEach(r=>r.disabled=!iov.checked);
+ira.onchange=()=>irasub.querySelectorAll('input').forEach(c=>c.checked=ira.checked);
+irasub.onchange=()=>ira.checked=[...irasub.querySelectorAll('input')].some(c=>c.checked);
+// "Add to Streamlabs Desktop" -> browser asks to open the app
+idesk.onclick=()=>{closeModal();addInv();bprompt.hidden=false};
+iobs.addEventListener('click',addInv);
+bcancel.onclick=()=>bprompt.hidden=true;
+bopen.onclick=()=>{bprompt.hidden=true;openDesktop()};
+function openDesktop(){/* TODO: Streamlabs Desktop flow goes here */}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();bprompt.hidden=true}});
+
+// ---------- view switching ----------
+const show=()=>{const v={'#reactive':'reactive','#alert':'alert','#details':'details','#owned':'details','#inventory':'inventory'}[location.hash]||'home';
+if(v!=='details')lastView=location.hash||'#home';
+const own=location.hash==='#owned',dv=document.getElementById('v-details');dv.classList.toggle('owned',own);
+dback.querySelector('span').textContent=own?'Back to Inventory':'Back';dinstall.hidden=own;dscene.hidden=!own;dremove.hidden=!own;dmenu.hidden=true;
+if(own&&!inv.some(c=>c.name===cur.name)&&inv[0])cur={...inv[0]};dtitle.textContent=cur.name;
+document.querySelector('.wrap').hidden=v==='details';closeModal();bprompt.hidden=true;
+document.querySelectorAll('aside a[data-view]').forEach(a=>a.classList.toggle('on',a.dataset.view===v));
+for(const k of['home','reactive','alert','details','inventory'])document.getElementById('v-'+k).hidden=k!==v;closeAll();scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+</script></body></html>
