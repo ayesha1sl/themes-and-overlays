@@ -303,7 +303,7 @@ const R=[
 ["TikTok & Shorts Friendly",["Pixel","Tactical Lion Designs","Cyber Nights","FragileGFX","Lofi Chill Nights","Hexeum","Sakura Lofi","SylphVisuals","Lofi Desk","Kudos","Lofi Vibes","FragileGFX","Pixel Japan","FragileGFX","Lofi City","Hexeum"]]];
 const AI=new Set(["Nocturne","Delicate","Sakura Lofi"]); // cards marked with the AI icon on the Reactive Sources page
 const WIDGETS=["Alert Box","Game Pulse","Game Event Counters|new","Game Event Goals|new","Goals","Event List","Tip Jar","Viewer Count","Credits","Donation Ticker","Chat Box","Spin Wheel"].map(w=>w.split('|'));
-const RTYPES=["Game Events Tracker","Full Animation Effect","Counter","Alert Counter","Game Events Goals","Automations"];
+const RTYPES=["Game Events Counter","Game Pulse","Game Events Goals","Automations"];
 
 // ---------- shared builders ----------
 const rcard=([img,n,by],href,icon="assets/nav/home.svg")=>`<a class="rc" href="${href==='#owned'?href:'#details'}" data-name="${n}"><img src="${img.includes('/')?img:`assets/rs/${img}.png`}" alt=""><div class="info"><div class="n"><img src="${icon}" width="14" height="14" alt="">${n}</div><div class="by">by ${by}</div></div></a>`;
