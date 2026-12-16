@@ -169,6 +169,13 @@ footer .img{flex:1;min-width:0;position:relative}footer .img img{width:100%;aspe
 .tev .new{color:#c57bff;font-weight:500}.tev .btn img{margin-right:8px;vertical-align:-2px}
 .tev .btn.mute{background:#09161d}.tev .btn.on{background:#09161d}
 .gal video.main{background:#000}.thumbs video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+#v-help{position:relative;overflow:hidden}#v-help .hbg{position:absolute;inset:0 0 auto;height:677px;background:url(assets/help/logo.png) 0 239px no-repeat,radial-gradient(circle 804px at calc(100% + 520px) 596px,#17242d 99.8%,#128079 100%)}
+.hin{position:relative;padding:32px 32px 60px}.hin h1{font-size:32px;margin:0 0 8px}.hsub{color:#fff;margin:0 0 40px}.hin h2{font-size:18px;margin:0 auto 16px;max-width:1076px}
+.hvid,.hgrid,.hdisc{display:block;margin:0 auto 40px;max-width:1076px}.hvid iframe{width:100%;aspect-ratio:16/9;display:block;border-radius:8px;border:0}
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.hcard{background:#2b383f;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}.hcard>img{width:100%;aspect-ratio:332/183;object-fit:cover}
+.hcard>div{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}.hcard h3{font-size:16px;margin:0}.hcard p{margin:0;color:#bdc2c4;font-size:14px}.hcard .mt{display:flex;gap:6px;align-items:center;font-size:12px}.hcard .mt img{width:14px}
+.hcard a{margin-top:auto;background:#4f5e65;color:#fff;border-radius:8px;height:40px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:500}
+.hdisc{display:flex;align-items:center;gap:16px;background:#2b383f;border-radius:8px;padding:17px 24px}.hdisc>img{width:62px}.hdisc b{flex:1;font-size:18px}.hdisc a{background:#5865f2;color:#fff;border-radius:8px;width:230px;height:36px;display:flex;gap:8px;align-items:center;justify-content:center;text-decoration:none}.hdisc a img{width:20px}
 </style></head><body>
 <header class="top"><a href="#"><img src="assets/logo.svg" width="190" height="32" alt="Streamlabs"></a>
 <nav class="menu"><button>Products<i class="car"><img src="assets/carot.svg" width="8" height="5" alt=""></i></button><button>Resources<i class="car"><img src="assets/carot.svg" width="8" height="5" alt=""></i></button></nav>
@@ -181,7 +188,7 @@ footer .img{flex:1;min-width:0;position:relative}footer .img img{width:100%;aspe
 <a href="#inventory" data-view="inventory"><img src="assets/nav/save.svg" width="14" height="14" alt="">Inventory</a>
 <a href="#" id="colbtn" aria-expanded="false"><img src="assets/overview.svg" width="14" height="14" alt="">Collections<img class="chev" src="assets/home/dropdown.svg" width="14" height="14" alt=""></a>
 <div class="cols" id="cols" hidden></div>
-<a class="help" href="https://streamlabs.com/content-hub/post/how-to-navigate-streamlabs-overlay-library" target="_blank" rel="noopener"><img src="assets/question.svg" width="14" height="14" alt="">Help/Guides<img src="assets/popout.svg" width="14" height="14" alt=""></a>
+<a class="help" href="#help" data-view="help"><img src="assets/question.svg" width="14" height="14" alt="">Help/Guides</a>
 <a class="fb" href="#"><img src="assets/community.svg" width="14" height="14" alt="">Share Feedback</a>
 </aside>
 <main>
@@ -220,7 +227,7 @@ footer .img{flex:1;min-width:0;position:relative}footer .img img{width:100%;aspe
 <p>Show alerts for tips, follows, subs, &amp; more — now with reactive alerts powered by Streamlabs AI.</p>
 <img class="star" src="assets/star.svg" width="250" height="250" alt="">
 <div class="btns"><button class="w">Explore</button><button onclick="abbanner.remove()">Dismiss</button></div></div>
-<img class="vid" src="assets/ab/banner.png" alt=""></section>
+<img class="vid" src="assets/ab2/banner.gif" alt=""></section>
 <form class="fbar" id="abar" onsubmit="return false">
 <label class="srch"><img src="assets/home/search.svg" width="14" height="14" alt=""><input id="aq" type="search" placeholder="Search title, keyword, etc."></label>
 <div class="fld"><span>Preferred Colors</span><div class="sw"><img src="assets/home/colors.png" alt="Color swatches"></div></div>
@@ -232,6 +239,10 @@ footer .img{flex:1;min-width:0;position:relative}footer .img img{width:100%;aspe
 <p id="abempty" class="sub" hidden>No alert box themes match your search.</p>
 </div>
 <!-- ===== Inventory (Figma 6821-24572) ===== -->
+<div id="v-help" hidden><div class="hbg"></div><div class="hin"><h1>Help/Guides</h1><p class="hsub">Learn how to install themes, configure reactive widgets, and set up desktop automations.</p>
+<h2>Featured Video</h2><div class="hvid"><iframe src="https://www.youtube.com/embed/VZBq3aXiHAw" title="Streamlabs AI Reactive Overlays" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<h2>Featured Articles</h2><div class="hgrid"><div class="hcard"><img src="assets/help/a0.jpg" alt=""><div><h3>How to Set Up Reactive Overlays with Streamlabs</h3><p class="mt"><img src="assets/help/time.png" alt="">5 min read</p><p>Streamlabs Reactive overlays animate streams based on in-game events like kills and wins.</p><a href="https://streamlabs.com/content-hub/post/how-to-navigate-streamlabs-overlay-library" target="_blank" rel="noopener">Read more</a></div></div><div class="hcard"><img src="assets/help/a1.jpg" alt=""><div><h3>Streamlabs Overlay and Widget Theme Library Updates</h3><p class="mt"><img src="assets/help/time.png" alt="">3 min read</p><p>We've updated our overlay and widget theme library to help you find stream assets faster.</p><a href="https://streamlabs.com/content-hub/post/how-to-navigate-streamlabs-overlay-library" target="_blank" rel="noopener">Read more</a></div></div><div class="hcard"><img src="assets/help/a2.jpg" alt=""><div><h3>How to Add an Overlay to Your Stream</h3><p class="mt"><img src="assets/help/time.png" alt="">5 min read</p><p>From holiday-themed collections to reactive overlays that respond to your gameplay.</p><a href="https://streamlabs.com/content-hub/post/how-to-navigate-streamlabs-overlay-library" target="_blank" rel="noopener">Read more</a></div></div><div class="hcard"><img src="assets/help/a3.jpg" alt=""><div><h3>Customize Your Live Stream With Facebook-specific Overlays</h3><p class="mt"><img src="assets/help/time.png" alt="">5 min read</p><p>There are over 30 free Facebook-specific overlay themes available in Streamlabs.</p><a href="https://streamlabs.com/content-hub/post/how-to-navigate-streamlabs-overlay-library" target="_blank" rel="noopener">Read more</a></div></div><div class="hcard"><img src="assets/help/a4.jpg" alt=""><div><h3>Theme Designer Spotlight: SylphVisuals</h3><p class="mt"><img src="assets/help/time.png" alt="">5 min read</p><p>We sit down with the talented team behind SylphVisuals to talk creativity and their journey.</p><a href="https://streamlabs.com/content-hub/post/how-to-navigate-streamlabs-overlay-library" target="_blank" rel="noopener">Read more</a></div></div><div class="hcard"><img src="assets/help/a5.jpg" alt=""><div><h3>How to Set up a Follower Goal Widget</h3><p class="mt"><img src="assets/help/time.png" alt="">5 min read</p><p>We'll walk you through how to set up, customize, and display your Follower Goal widget.</p><a href="https://streamlabs.com/content-hub/post/how-to-navigate-streamlabs-overlay-library" target="_blank" rel="noopener">Read more</a></div></div></div>
+<div class="hdisc"><img src="assets/help/discord.png" alt=""><b>Still have questions? Chat with us</b><a href="https://discord.gg/streamlabs" target="_blank" rel="noopener"><img src="assets/help/discord-s.png" alt="">Join the server</a></div></div></div>
 <div id="v-inventory" hidden>
 <div class="hm-top">
 <h1>Inventory</h1>
@@ -389,10 +400,13 @@ applyHome();
 
 // ---------- Alert Box ----------
 const abv=document.getElementById('v-alert'),ABI='assets/nav/alert-box.svg';
-ab0.innerHTML=[["g0","Pixel","Free · 24k installs"],["g1","Retro Lofi","Free · 24k installs"],["g2","Tempest v2","Ultra · 9k installs"],["g3","Streak","Free · 24k installs"],["g4","DROID","Free · 24k installs"],["g5","Polar Lights","some1new"],["g5","Polar Lights","some1new"]].map(c=>rcard(c,'#alert',ABI)).join('');
-// Figma's first row swaps in Dawn Widgets and a different Nocturne thumbnail
-const ABR=[["Trending in Games",["Dawn Widgets","Kron",...R[0][1].slice(2)]],R[1],R[2]];
-abrows.innerHTML=ABR.map((x,i)=>hrow(x,i,'#alert',false,ABI,i?{}:{0:'assets/ab/g0.png',1:'assets/ab/g1.png'})).join('');
+// Alert Box cards (Figma 6806-189818); images in assets/ab2
+const abc=l=>l.map(([n,b,f])=>[n,b,'assets/ab2/'+f+'.jpg']);
+ab0.innerHTML=abc([["Arch Widgets","Streamlabs","a4"],["Darken Widgets","Streamlabs","a2"],["Dawn Widgets","Streamlabs","a0"],["Heavy Widgets","Streamlabs","a3"],["Element Fire Widgets","Streamlabs","a1"],["Candy Cane Game Pulse Widgets","Kron","a6"],["Flush Widgets","Streamlabs","a5"]]).map(([n,b,f])=>rcard([f,n,b],'#alert',ABI)).join('');
+const ABR=[["Trending in Games",[["Snowfall Widgets","SylphVisuals","b3"],["Christmas Vibes Game Pulse Widgets","Kron","b0"],["Pixel Pirates Alert","Kudos","b2"],["Pride Minimal Alert Box","Streamlabs","b6"],["Jasper's Game Day Alert Box & Donation Goal Widget","Streamlabs","b4"],["Pride Neon Widgets","Streamlabs","b1"],["Refined Alert Box","Tactical Lion Designs","b5"]]],
+["New Widgets",[["Neon Xmas Widgets","SylphVisuals","c0"],["Dark Christmas Game Pulse Widgets","Kron","c2"],["Christmas Star Alert Box","SylphVisuals","c1"],["Winter Lofi Alert Box","FragileGFX","c5"],["Neon Starlight Game Pulse Widgets","Kron","c4"],["lofi christmas widgets","Imagine","c6"],["Retro Lofi Widgets","FragileGFX","c3"]]],
+["Clean & Minimal",[["Minimal Black Gamepulse Widgets","Stream Pulse","d0"],["Minimal Ping Game Pulse Widgets","Kron","d4"],["Notify Flow Game Pulse Widgets","Kron","d1"],["Fusion Game Pulse","Imagine","d3"],["CyberTek Stream Widgets","Stream Pulse","d2"],["Neon RGB Game Pulse","Imagine","d5"],["Paper Pops Gamepulse Widgets","Stream Pulse","d6"]]]];
+abrows.innerHTML=ABR.map(([t,l],i)=>hrow([t,l.flatMap(c=>[c[0],c[1]])],i,'#alert',false,ABI,Object.fromEntries(abc(l).map((c,k)=>[k,c[2]])))).join('');
 single(ddASort,["Most relevant","Trending","Most recent","Most popular"]);setVal(ddASort,'Most popular');
 const aorig=new Map([...abv.querySelectorAll('.track')].map(t=>[t,[...t.children]]));
 const applyAB=()=>{const s=aq.value.trim().toLowerCase();
@@ -491,14 +505,14 @@ function openDesktop(){/* TODO: Streamlabs Desktop flow goes here */}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();bprompt.hidden=true}});
 
 // ---------- view switching ----------
-const show=()=>{const v={'#reactive':'reactive','#alert':'alert','#details':'details','#owned':'details','#inventory':'inventory'}[location.hash]||'home';
+const show=()=>{const v={'#reactive':'reactive','#alert':'alert','#details':'details','#owned':'details','#inventory':'inventory','#help':'help'}[location.hash]||'home';
 if(v!=='details')lastView=location.hash||'#home';
 const own=location.hash==='#owned',dv=document.getElementById('v-details');dv.classList.toggle('owned',own);
 dback.querySelector('span').textContent=own?'Back to Inventory':'Back';dinstall.hidden=own;dscene.hidden=!own;dremove.hidden=!own;dmenu.hidden=true;
 if(own&&!inv.some(c=>c.name===cur.name)&&inv[0])cur={...inv[0]};dtitle.textContent=cur.name;
 document.querySelector('.wrap').hidden=v==='details';closeModal();bprompt.hidden=true;
 document.querySelectorAll('aside a[data-view]').forEach(a=>a.classList.toggle('on',a.dataset.view===v));
-for(const k of['home','reactive','alert','details','inventory'])document.getElementById('v-'+k).hidden=k!==v;closeAll();scrollTo(0,0)};
+for(const k of['home','reactive','alert','details','inventory','help'])document.getElementById('v-'+k).hidden=k!==v;closeAll();scrollTo(0,0)};
 addEventListener('hashchange',show);show();
 
 // Collections sidebar dropdown (Figma 6885-73455)
