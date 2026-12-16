@@ -72,12 +72,12 @@ main{flex:1;min-width:0}
 .hc{flex:0 0 216.7px;background:#2b383f;border-radius:8px;overflow:hidden;box-shadow:0 4px 8px #09161d3d;transition:transform .15s}
 .hc>img{width:100%;height:118px;object-fit:cover;display:block;background:#1e2a30}
 .hc .n{display:flex;gap:8px;align-items:center;padding:12px 12px 0;white-space:nowrap;line-height:20px}.hc .by{color:#91979a;line-height:20px;padding:4px 12px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-footer{background:#000;display:flex;gap:16px;align-items:center;justify-content:space-between;height:468px;padding-left:80px;position:relative;overflow:hidden}
+footer{background:#000;display:flex;gap:16px;align-items:center;padding:19px 0 19px 80px;position:relative;overflow:hidden}
 footer::before{content:"";position:absolute;left:0;top:0;bottom:0;width:860px;pointer-events:none;background:radial-gradient(55% 95% at 0% 75%,rgba(18,128,121,.95),rgba(18,128,121,.35) 45%,rgba(18,128,121,0) 75%)}
 footer .txt{position:relative;width:568px;flex-shrink:0;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
 footer h4{font:32px/1.3 Inter,sans-serif;color:#fff;margin-bottom:8px}footer p{font-size:16px;font-weight:500}
 footer .txt a{background:#80f5d2;color:#09161d;border-radius:100px;padding:24px 40px;font-size:16px;font-weight:500}
-footer .img{width:1093px;max-width:calc(100% - 600px);flex-shrink:1;position:relative}footer .img img{width:100%;height:430px;object-fit:cover;object-position:left center;display:block}
+footer .img{flex:1;min-width:0;position:relative}footer .img img{width:100%;aspect-ratio:1093/430;object-fit:cover;display:block}
 /* inventory grid (Figma 6821-24572) */
 .igrid{display:flex;flex-wrap:wrap;gap:16px;padding:24px 32px 64px}
 /* inventory empty state (Figma 6886-74614) */
@@ -257,7 +257,7 @@ footer .img{width:1093px;max-width:calc(100% - 600px);flex-shrink:1;position:rel
 <h2><img src="assets/spark.svg" width="20" height="20" alt="">Meet the Game Pulse Widget!</h2>
 <p>Gameplay-powered widget that live reacts to your biggest on-stream gaming moments such as win streaks and kills.</p>
 <img class="star" src="assets/star.svg" width="250" height="250" alt="">
-<div class="btns"><button class="w">Explore</button><button onclick="banner.remove()">Dismiss</button></div></div>
+<div class="btns"><button class="w" onclick="location.hash='#reactive'">Explore</button><button onclick="banner.remove()">Dismiss</button></div></div>
 <img class="vid" src="assets/banner.png" alt=""></section>
 <form class="fbar" id="fbar" onsubmit="return false">
 <label class="srch"><img src="assets/home/search.svg" width="14" height="14" alt=""><input id="q" type="search" placeholder="Search title, keyword, etc."></label>
