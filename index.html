@@ -72,10 +72,12 @@ main{flex:1;min-width:0}
 .hc{flex:0 0 216.7px;background:#2b383f;border-radius:8px;overflow:hidden;box-shadow:0 4px 8px #09161d3d;transition:transform .15s}
 .hc>img{width:100%;height:118px;object-fit:cover;display:block;background:#1e2a30}
 .hc .n{display:flex;gap:8px;align-items:center;padding:12px 12px 0;white-space:nowrap;line-height:20px}.hc .by{color:#91979a;line-height:20px;padding:4px 12px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-footer{background:#000;display:flex;gap:16px;padding:80px}footer>div{flex:1}
-footer h4{font:32px/1.3 Inter,sans-serif;background:linear-gradient(160deg,#2de8b0 25%,#cbe953 60%,#ffab48 80%,#ff5151 97%);-webkit-background-clip:text;color:transparent;margin-bottom:16px}
-footer p{font-size:20px;font-weight:500;margin-bottom:33px}footer button{background:#fff;color:#000;border-radius:32px;padding:16px 48px;font-size:16px;font-weight:500;display:flex;gap:8px;align-items:center}
-footer .img{position:relative}footer .img img{width:100%;min-width:450px;display:block}footer .img::after{content:"";position:absolute;inset:0 0 0 80%;background:linear-gradient(267deg,#000 2%,transparent 98%)}
+footer{background:#000;display:flex;gap:16px;align-items:center;justify-content:space-between;height:468px;padding-left:80px;position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;left:0;top:0;bottom:0;width:860px;pointer-events:none;background:radial-gradient(55% 95% at 0% 75%,rgba(18,128,121,.95),rgba(18,128,121,.35) 45%,rgba(18,128,121,0) 75%)}
+footer .txt{position:relative;width:568px;flex-shrink:0;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+footer h4{font:32px/1.3 Inter,sans-serif;color:#fff;margin-bottom:8px}footer p{font-size:16px;font-weight:500}
+footer .txt a{background:#80f5d2;color:#09161d;border-radius:100px;padding:24px 40px;font-size:16px;font-weight:500}
+footer .img{width:1093px;max-width:calc(100% - 600px);flex-shrink:1;position:relative}footer .img img{width:100%;height:430px;object-fit:cover;object-position:left center;display:block}
 /* inventory grid (Figma 6821-24572) */
 .igrid{display:flex;flex-wrap:wrap;gap:16px;padding:24px 32px 64px}
 /* inventory empty state (Figma 6886-74614) */
@@ -268,10 +270,10 @@ footer .img{position:relative}footer .img img{width:100%;min-width:450px;display
 <section class="hrec"><div class="hh"><b>Recommended for you</b><a href="#home">See All <img src="assets/rs/arrow.svg" width="14" height="14" alt=""></a></div><div class="scr"><div class="track" id="r0"></div><button class="nx" aria-label="Scroll right"><img src="assets/home/down.svg" width="14" height="14" alt=""></button></div></section>
 <div class="rows" id="rows"></div>
 <p id="hempty" class="sub" hidden>No themes match your search.</p>
-<footer><div><h4>Thousands of stream overlays,<br>webcam frames, BRB scenes, and<br>more for your live stream.</h4>
-<p>Stream overlays for Twitch, YouTube, and beyond by top artists.<br>Install with a click in Streamlabs Desktop or in OBS using the<br>Streamlabs Plugin.</p>
-<button><img src="assets/search-dark.svg" width="16" height="16" alt="">Keep Browsing</button></div>
-<div class="img"><img src="assets/footer.png" alt=""></div></footer>
+<footer><div class="txt"><div><h4>Keep the hype going with every play</h4>
+<p>Gameplay-powered widgets that live-react, overlays that shift, flash, and automate with every play.</p></div>
+<a href="#reactive">Explore Now</a></div>
+<div class="img"><img src="assets/footer2.png" alt=""></div></footer>
 </div></main></div>
 <!-- ===== Bundle details (no sidebar) ===== -->
 <div id="v-details" hidden>
@@ -351,8 +353,11 @@ const score=(n,s)=>{n=n.toLowerCase();return n.startsWith(s)?0:n.split(/\W+/).so
 
 // ---------- Home ----------
 const home=document.getElementById('v-home');
-r0.innerHTML=[["g0","Pixel","Free"],["g1","Retro Lofi","Free"],["g2","Tempest v2","Ultra"],["g3","Streak","Free"],["g4","DROID","Free"],["g5","Polar Lights","some1new"],["g5","Polar Lights","some1new"]].map(c=>rcard(c,'#home')).join('');
+r0.innerHTML=[["Purple Ink","SylphVisuals"],["RAIN","DreamerDesigns"],["Shock","PremadeGFX"],["Kevlar","Hexeum"],["Retro Lofi","FragileGFX"],["Fright","Tactical Lion Designs"],["Japan Soul","Kudos"],["Ethereal","Hexeum"]].map(([n,b],k)=>["assets/rec/r"+k+".png",n,b]).map(c=>rcard(c,'#home')).join('');
 rows.innerHTML=R.map((x,i)=>hrow(x,i,'#home')).join('');
+{const A=[['Fortnite','Streamlabs','fortnite-override.jpeg'],['Valorant','Streamlabs','valorant.jfif'],['League of Legends','PremadeGFX','league of legends.jfif'],['Marvel Rivals','Sugar Streamfly','marvel rivals.png'],['Counter Strike 2','FragileGFX','counter strike 2.jpg'],['Warzone','WightVisuals','warzone.jpg']];
+rows.children[1].insertAdjacentHTML('afterend',hrow(['Stream Automations',A.flatMap(a=>[a[0],a[1]])],0,'#home',true,'assets/rs2/ai.svg',A.map(a=>'assets/automation/title-images/'+encodeURI(a[2]))));
+rows.children[2].querySelector('.hc[data-name="Fortnite"]').dataset.auto='fortnite'}
 // placeholder data: give each card 3 widget types so "Included widgets" has something to match
 [...home.querySelectorAll('.rc,.hc')].forEach((c,k)=>c.dataset.w=[k,k*5+3,k*7+1].map(i=>i%WIDGETS.length).map(i=>WIDGETS[i][0]).join('|'));
 multi(ddInc,WIDGETS.map(w=>w.join('|')),'All');
