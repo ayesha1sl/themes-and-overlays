@@ -184,7 +184,8 @@ aside a[hidden]{display:none!important}.ncount{margin-left:auto;background:#2b38
 #qx{background:none;border:0;color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:0 0 0 6px;margin-left:auto}.ultra{display:inline-flex;align-items:center;gap:6px;height:33px;padding:0 12px;border-radius:6px;background:linear-gradient(90deg,#2de8b0,#cbe953 50%,#ffab48 75%,#ff6c6c);color:#09161d;font-weight:500;text-decoration:none;margin-right:12px}.ultra[hidden],.mdl .ft [hidden]{display:none!important}
 .btn.ugr{background:linear-gradient(90deg,#2de8b0,#cbe953 50%,#ffab48 75%,#ff6c6c);color:#09161d;display:inline-flex;gap:6px;align-items:center}
 .utoast{position:fixed;top:100px;right:32px;z-index:60;background:#2b1a1d;border:1px solid #ff6c6c55;color:#ff8a8a;padding:10px 16px;border-radius:8px;font-size:13px}.utoast::before{content:"\2716";margin-right:8px}
-.ckout{position:fixed;inset:0;z-index:80;background:#17242d;overflow-y:auto}.ckout img{width:100%;display:block}.ckback{position:absolute;left:4%;top:.5%;width:7%;height:2.5%;z-index:1;background:none;border:0;cursor:pointer}</style></head><body>
+.ckout{position:fixed;inset:0;z-index:80;background:#17242d;overflow-y:auto}.ckout img{width:100%;display:block}.ckback{position:absolute;left:4%;top:.5%;width:7%;height:2.5%;z-index:1;background:none;border:0;cursor:pointer}#imodal.auto .nauto{display:none!important}
+.dk{position:fixed;inset:0;z-index:90;background:#09161d;display:flex;align-items:center;justify-content:center}.dk img{max-width:100%;max-height:100%;display:block}.dkgot{position:absolute;left:calc(50% - 50vh*1575/980 + 50vh*1575/980*0.236);top:calc(50% + 50vh*0.38);width:7vh;height:3.5vh;background:none;border:0;cursor:pointer}.dkx{position:absolute;top:12px;right:16px;background:#0008;color:#fff;border:0;font-size:24px;width:36px;height:36px;border-radius:50%;cursor:pointer}</style></head><body>
 <header class="top"><a href="#"><img src="assets/logo.svg" width="190" height="32" alt="Streamlabs"></a>
 <nav class="menu"><button>Products<i class="car"><img src="assets/carot.svg" width="8" height="5" alt=""></i></button><button>Resources<i class="car"><img src="assets/carot.svg" width="8" height="5" alt=""></i></button></nav>
 <a class="dash" href="#">Dashboard</a><a class="ultra" id="nultra" href="#checkout"><img src="assets/ultra/icon.svg" width="14" height="14" alt="">Ultra</a><button class="dl">Download Desktop</button></header>
@@ -314,17 +315,18 @@ aside a[hidden]{display:none!important}.ncount{margin-left:auto;background:#2b38
 </div>
 <div class="utoast" id="utoast" hidden>You need an Active Ultra Subscription to install this themes</div>
 <div class="ckout" id="ckout" hidden><button class="ckback" id="ckback" aria-label="Back"></button><img src="assets/ultra/checkout.jpg" alt="Select a Streamlabs Ultra plan"></div>
+<div class="dk" id="dk" hidden><img src="assets/auto/desktop.jpg" alt="Streamlabs Desktop"><button class="dkgot" onclick="dk.hidden=true" aria-label="Got it"></button><button class="dkx" onclick="dk.hidden=true" aria-label="Close">&times;</button></div>
 <!-- install modal -->
 <div class="ov" id="imodal" hidden><div class="mdl" role="dialog" aria-modal="true" aria-labelledby="ititle">
 <button class="x" data-close aria-label="Close"><img src="assets/det/close.svg" width="10" height="9" alt=""></button>
 <div class="bd"><h2 id="ititle">Included in this collection:</h2>
 <p class="lead">This collection has multiple components. Which of the following would you like to install?</p>
 <div class="cols"><div class="opts">
-<div class="grp"><label><input type="checkbox" id="iov" checked><span>Overlays (Live Scenes, BRB, etc.)*</span></label><div class="note">*Requires Streamlabs Desktop</div>
+<div class="grp nauto"><label><input type="checkbox" id="iov" checked><span>Overlays (Live Scenes, BRB, etc.)*</span></label><div class="note">*Requires Streamlabs Desktop</div>
 <div class="sub2"><label><input type="radio" name="iori" checked><span>Vertical and Horizontal</span></label><label><input type="radio" name="iori"><span>Horizontal Only</span></label></div></div>
 <div class="grp"><label><input type="checkbox" id="ira" checked><span>Reactive Assets</span></label>
 <div class="sub2" id="irasub"><label><input type="checkbox" checked><span>Kill Counter</span></label><label><input type="checkbox" checked><span>Kill Streak Meter</span></label><label><input type="checkbox" checked><span>Headshot Flash</span></label><label><input type="checkbox" checked><span>Stream Pet</span></label></div></div>
-<label><input type="checkbox" checked><span>Alert Box</span></label><label><input type="checkbox" checked><span>Chat Box</span></label><label><input type="checkbox" checked><span>Donation Goal</span></label><label><input type="checkbox" checked><span>Tip Jar</span></label>
+<label class="nauto"><input type="checkbox" checked><span>Alert Box</span></label><label class="nauto"><input type="checkbox" checked><span>Chat Box</span></label><label class="nauto"><input type="checkbox" checked><span>Donation Goal</span></label><label class="nauto"><input type="checkbox" checked><span>Tip Jar</span></label>
 </div><img class="pv" src="assets/det/preview.png" alt=""></div></div>
 <div class="ft"><button class="btn" data-close>Cancel</button><button class="btn" id="iobs" data-close>Add to OBS Plugin</button><button class="btn teal" id="idesk">Add to Streamlabs Desktop</button><button class="btn ugr" id="iupg"><img src="assets/ultra/icon.svg" width="14" height="14" alt="">Upgrade to Ultra</button></div>
 </div></div>
@@ -516,7 +518,10 @@ dremove.onclick=()=>{inv=inv.filter(c=>c.name!==cur.name);saveInv();renderInv();
 dscene.onclick=()=>{bprompt.hidden=false};
 // install modal
 const openModal=()=>{imodal.hidden=false;imodal.querySelector('.bd').scrollTop=0};
-const closeModal=()=>imodal.hidden=true;
+const IRA0=irasub.innerHTML,IPV0=imodal.querySelector('.pv').src;
+const closeModal=()=>{imodal.hidden=true;if(imodal.classList.contains('auto')&&bprompt.hidden){}};
+const openAutoModal=()=>{imodal.classList.add('auto');irasub.innerHTML=[...atev.querySelectorAll('[data-v]')].map(b=>`<label><input type="checkbox" checked><span>${b.textContent.trim()}</span></label>`).join('');imodal.querySelector('.pv').src=cur.img;iupg.hidden=true;iobs.hidden=idesk.hidden=false;imodal.querySelector('.lead').textContent='This collection has multiple components. Which of the following would you like to install?';openModal()};
+dinstall.addEventListener('click',()=>{imodal.classList.remove('auto');irasub.innerHTML=IRA0;imodal.querySelector('.pv').src=IPV0;planUI()},true);
 dinstall.onclick=openModal;
 imodal.addEventListener('click',e=>{if(e.target===imodal||e.target.closest('[data-close]'))closeModal()});
 iov.onchange=()=>imodal.querySelectorAll('[name=iori]').forEach(r=>r.disabled=!iov.checked);
@@ -532,7 +537,7 @@ let preCk='#home';addEventListener('hashchange',e=>{const o=new URL(e.oldURL).ha
 iobs.addEventListener('click',addInv);
 bcancel.onclick=()=>bprompt.hidden=true;
 bopen.onclick=()=>{bprompt.hidden=true;openDesktop()};
-function openDesktop(){/* TODO: Streamlabs Desktop flow goes here */}
+function openDesktop(){if(imodal.classList.contains('auto'))dk.hidden=false}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();bprompt.hidden=true}});
 
 // ---------- view switching ----------
@@ -588,9 +593,9 @@ athumbs.onclick=e=>{const b=e.target.closest('button');if(b)'img'in b.dataset?co
 dvid.onended=()=>mark();
 amute.onclick=()=>{dvid.muted=!dvid.muted;amute.querySelector('span').textContent=dvid.muted?'Unmute':'Mute'};
 anote.querySelector('button').onclick=()=>anote.hidden=true;
-dadd.onclick=()=>{addInv();bprompt.hidden=false};
+dadd.onclick=openAutoModal;
 const autoMode=()=>{const on=!!cur.auto&&/^#(details|owned)$/.test(location.hash);dv.classList.toggle('auto',on);
-anote.hidden=document.body.dataset.plan==='ultra';dadd.hidden=location.hash==='#owned';
+{const u=document.body.dataset.plan==='ultra';anote.hidden=false;anote.querySelector('span').innerHTML=u?'<b>10 active automations</b> with Ultra':'Up to <b>5 active automations</b> on Desktop (10 with Ultra).';anote.querySelector('button').hidden=u}dadd.hidden=location.hash==='#owned';
 if(on)cover();else dvid.pause()};
 addEventListener('hashchange',autoMode);document.addEventListener('flowchange',autoMode);autoMode()}
 </script></body></html>
