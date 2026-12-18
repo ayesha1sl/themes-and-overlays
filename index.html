@@ -181,10 +181,13 @@ aside a[hidden]{display:none!important}.ncount{margin-left:auto;background:#2b38
 
 .hrow.tt .hc{flex:0 0 calc((100% - 80px)/6)}.hrow.tt .hc>img{height:auto;aspect-ratio:247/159}.hrow.tt .track{gap:16px!important;scroll-snap-type:x mandatory;scroll-padding:0 24px}.hrow.tt .hc{scroll-snap-align:start}.pg{display:flex;gap:4px;margin-left:8px}.pg button{background:none;border:0;color:#fff;font-size:22px;line-height:16px;cursor:pointer;padding:0 4px}.pg button:disabled{opacity:.35;cursor:default}.hrow.tt .hh>div{display:flex;align-items:center}.hrow.tt .track{gap:16px;padding:0 24px}.hrow.tt .hh{padding:0 24px}.hrow.tt .nx{display:none}.hrow.few .nx,.hrow.few .scr::after{display:none}.hrow.tt .hc{flex-basis:calc((100% - 64px)/5)}.hrow.sr{background:linear-gradient(0deg,#0006,#0000 40%),linear-gradient(105deg,#050708 10%,#c8102e 30%,#7a0f2a 42%,#1d3fa8 55%,#e8ecf5 68%,#9fb3e0 80%,#0b1a4a 95%)}.hrow.tt .track{padding:0!important;scroll-padding:0}.hrow.tt .scr{margin:0 24px;overflow:hidden}.crumb{display:flex;gap:12px;align-items:center;margin-bottom:-12px;font-size:13px;color:#fff}.crumb a{color:#fff;text-decoration:none}.crumb b{font-weight:400}.crumb span{color:#91979a}
 #hres{padding:24px 32px 48px}#hres h3{font-size:16px;font-weight:500;margin:0 0 16px}.rgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}.rgrid .hc{flex:none;width:auto}.rgrid .hc>img{height:auto;aspect-ratio:270/152}
-#qx{background:none;border:0;color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:0 0 0 6px;margin-left:auto}</style></head><body>
+#qx{background:none;border:0;color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:0 0 0 6px;margin-left:auto}.ultra{display:inline-flex;align-items:center;gap:6px;height:33px;padding:0 12px;border-radius:6px;background:linear-gradient(90deg,#2de8b0,#cbe953 50%,#ffab48 75%,#ff6c6c);color:#09161d;font-weight:500;text-decoration:none;margin-right:12px}.ultra[hidden],.mdl .ft [hidden]{display:none!important}
+.btn.ugr{background:linear-gradient(90deg,#2de8b0,#cbe953 50%,#ffab48 75%,#ff6c6c);color:#09161d;display:inline-flex;gap:6px;align-items:center}
+.utoast{position:fixed;top:100px;right:32px;z-index:60;background:#2b1a1d;border:1px solid #ff6c6c55;color:#ff8a8a;padding:10px 16px;border-radius:8px;font-size:13px}.utoast::before{content:"\2716";margin-right:8px}
+.ckout{position:fixed;inset:0;z-index:80;background:#17242d;overflow-y:auto}.ckout img{width:100%;display:block}.ckback{position:absolute;left:4%;top:.5%;width:7%;height:2.5%;z-index:1;background:none;border:0;cursor:pointer}</style></head><body>
 <header class="top"><a href="#"><img src="assets/logo.svg" width="190" height="32" alt="Streamlabs"></a>
 <nav class="menu"><button>Products<i class="car"><img src="assets/carot.svg" width="8" height="5" alt=""></i></button><button>Resources<i class="car"><img src="assets/carot.svg" width="8" height="5" alt=""></i></button></nav>
-<a class="dash" href="#">Dashboard</a><button class="dl">Download Desktop</button></header>
+<a class="dash" href="#">Dashboard</a><a class="ultra" id="nultra" href="#checkout"><img src="assets/ultra/icon.svg" width="14" height="14" alt="">Ultra</a><button class="dl">Download Desktop</button></header>
 <div class="wrap">
 <aside>
 <a class="on" href="#home" data-view="home"><img src="assets/nav/home.svg" width="14" height="14" alt="">Home</a>
@@ -309,6 +312,8 @@ aside a[hidden]{display:none!important}.ncount{margin-left:auto;background:#2b38
 <div class="gal oa"><video class="main" id="dvid" playsinline preload="metadata" poster="assets/automation/title-images/fortnite-override.jpeg" style="object-fit:cover"></video>
 <div class="thumbs" id="athumbs"></div></div>
 </div>
+<div class="utoast" id="utoast" hidden>You need an Active Ultra Subscription to install this themes</div>
+<div class="ckout" id="ckout" hidden><button class="ckback" id="ckback" aria-label="Back"></button><img src="assets/ultra/checkout.jpg" alt="Select a Streamlabs Ultra plan"></div>
 <!-- install modal -->
 <div class="ov" id="imodal" hidden><div class="mdl" role="dialog" aria-modal="true" aria-labelledby="ititle">
 <button class="x" data-close aria-label="Close"><img src="assets/det/close.svg" width="10" height="9" alt=""></button>
@@ -321,7 +326,7 @@ aside a[hidden]{display:none!important}.ncount{margin-left:auto;background:#2b38
 <div class="sub2" id="irasub"><label><input type="checkbox" checked><span>Kill Counter</span></label><label><input type="checkbox" checked><span>Kill Streak Meter</span></label><label><input type="checkbox" checked><span>Headshot Flash</span></label><label><input type="checkbox" checked><span>Stream Pet</span></label></div></div>
 <label><input type="checkbox" checked><span>Alert Box</span></label><label><input type="checkbox" checked><span>Chat Box</span></label><label><input type="checkbox" checked><span>Donation Goal</span></label><label><input type="checkbox" checked><span>Tip Jar</span></label>
 </div><img class="pv" src="assets/det/preview.png" alt=""></div></div>
-<div class="ft"><button class="btn" data-close>Cancel</button><button class="btn" id="iobs" data-close>Add to OBS Plugin</button><button class="btn teal" id="idesk">Add to Streamlabs Desktop</button></div>
+<div class="ft"><button class="btn" data-close>Cancel</button><button class="btn" id="iobs" data-close>Add to OBS Plugin</button><button class="btn teal" id="idesk">Add to Streamlabs Desktop</button><button class="btn ugr" id="iupg"><img src="assets/ultra/icon.svg" width="14" height="14" alt="">Upgrade to Ultra</button></div>
 </div></div>
 <!-- browser prompt shown after "Add to Streamlabs Desktop" -->
 <div class="bp" id="bprompt" role="dialog" hidden><h3>Open Streamlabs Desktop?</h3><p>https://streamlabs.com wants to open this application.</p>
@@ -519,6 +524,11 @@ ira.onchange=()=>irasub.querySelectorAll('input').forEach(c=>c.checked=ira.check
 irasub.onchange=()=>ira.checked=[...irasub.querySelectorAll('input')].some(c=>c.checked);
 // "Add to Streamlabs Desktop" -> browser asks to open the app
 idesk.onclick=()=>{closeModal();addInv();bprompt.hidden=false};
+iupg.onclick=()=>{closeModal();utoast.hidden=false;setTimeout(()=>{utoast.hidden=true;location.hash='#checkout'},1500)};
+const planUI=()=>{const u=document.body.dataset.plan==="ultra";nultra.hidden=u;iupg.hidden=u;if(u&&location.hash==="#checkout")location.hash="#home";iobs.hidden=idesk.hidden=!u};
+document.addEventListener('flowchange',planUI);planUI();
+const ck=()=>{ckout.hidden=location.hash!=='#checkout';document.body.style.overflow=ckout.hidden?'':'hidden';if(!ckout.hidden)ckout.scrollTop=0};addEventListener('hashchange',ck);ck();
+let preCk='#home';addEventListener('hashchange',e=>{const o=new URL(e.oldURL).hash;if(location.hash==='#checkout'&&o!=='#checkout')preCk=o||'#home'});ckback.onclick=()=>location.hash=preCk;
 iobs.addEventListener('click',addInv);
 bcancel.onclick=()=>bprompt.hidden=true;
 bopen.onclick=()=>{bprompt.hidden=true;openDesktop()};
