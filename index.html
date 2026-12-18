@@ -62,15 +62,15 @@ main{flex:1;min-width:0}
 .hrec h3{font-size:32px;font-weight:500;line-height:1.5;padding:0 32px}.hrec .hh.sm b{font-size:16px;line-height:normal}
 .scr{position:relative}.scr::after{content:"";position:absolute;top:0;right:0;bottom:0;width:8%;background:linear-gradient(270deg,#17242d 19.6%,#17242d00);pointer-events:none}
 .scr .nx{position:absolute;right:16px;top:50%;transform:translateY(-50%) rotate(-90deg);background:none;z-index:1;padding:4px;line-height:0}
-.rc{flex:0 0 232px;border-radius:8px;overflow:hidden;background:#2b383f;transition:transform .15s}.rc:hover,.hc:hover{transform:translateY(-3px)}
-.rc>img{width:232px;height:129px;object-fit:cover;display:block}.rc .info{height:66px;padding:8px;display:flex;flex-direction:column;gap:8px}
-.rc .n{display:flex;gap:8px;align-items:center;font-weight:500;white-space:nowrap}.rc .by{color:#91979a;font-size:12px;line-height:1.5}
+.rc{flex:0 0 270px;border-radius:8px;overflow:hidden;background:#2b383f;transition:transform .15s}.rc:hover,.hc:hover{transform:translateY(-3px)}
+.rc>img{width:100%;height:152px;object-fit:cover;display:block}.rc .info{padding:12px 12px 12px;display:flex;flex-direction:column;gap:4px}
+.rc .n{display:flex;gap:8px;align-items:center;white-space:nowrap;line-height:20px}.rc .by{color:#91979a;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rows{display:flex;flex-direction:column;gap:16px;padding:24px 0 16px}
 .hrow{display:flex;flex-direction:column;gap:16px;padding-bottom:16px}
 .hrow .hh b{font-size:16px;line-height:normal}.hrow .hh a{font-weight:400;gap:8px}.hrow .hh a img{transform:none}
 .hrow .track{gap:20px}
-.hc{flex:0 0 216.7px;background:#2b383f;border-radius:8px;overflow:hidden;box-shadow:0 4px 8px #09161d3d;transition:transform .15s}
-.hc>img{width:100%;height:118px;object-fit:cover;display:block;background:#1e2a30}
+.hc{flex:0 0 270px;background:#2b383f;border-radius:8px;overflow:hidden;box-shadow:0 4px 8px #09161d3d;transition:transform .15s}
+.hc>img{width:100%;height:152px;object-fit:cover;display:block;background:#1e2a30}
 .hc .n{display:flex;gap:8px;align-items:center;padding:12px 12px 0;white-space:nowrap;line-height:20px}.hc .by{color:#91979a;line-height:20px;padding:4px 12px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 footer{background:#000;display:flex;gap:16px;align-items:center;padding:19px 0 19px 80px;position:relative;overflow:hidden}
 footer::before{content:"";position:absolute;left:0;top:0;bottom:0;width:860px;pointer-events:none;background:radial-gradient(55% 95% at 0% 75%,rgba(18,128,121,.95),rgba(18,128,121,.35) 45%,rgba(18,128,121,0) 75%)}
@@ -121,12 +121,12 @@ footer .img{flex:1;min-width:0;position:relative}footer .img img{width:100%;aspe
 .thumbs button.on{border-color:#e3e8eb}.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 /* install modal (Figma 6930-93282) */
 .ov{position:fixed;inset:0;z-index:50;background:#09161dcc;backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center}
-.mdl{width:600px;background:#17242d;border-radius:8px;box-shadow:0 4px 8px #09161d3d;position:relative;overflow:hidden}
+.mdl{width:604px;max-height:calc(100vh - 32px);overflow-y:auto;background:#17242d;border-radius:8px;box-shadow:0 4px 8px #09161d3d;position:relative;overflow:hidden}
 .mdl .x{position:absolute;top:16px;right:16px;padding:4px;background:none;line-height:0}
-.mdl .bd{padding:32px 32px 24px;max-height:352px;overflow-y:auto}
+.mdl .bd{padding:32px 32px 24px}
 .mdl .bd::-webkit-scrollbar{width:8px}.mdl .bd::-webkit-scrollbar-thumb{background:#4f5e65;border-radius:4px}
 .mdl h2{font-size:20px;font-weight:500;line-height:1.5}.mdl .lead{color:#bdc2c4;line-height:1.5;margin:16px 0}
-.mdl .cols{display:flex;justify-content:space-between;align-items:flex-start}
+.mdl .cols{display:flex;justify-content:space-between;align-items:center}
 .opts{display:flex;flex-direction:column;gap:8px;width:259px}
 .opts label{display:flex;gap:16px;align-items:center;line-height:1.5;white-space:nowrap;cursor:pointer}
 .opts .grp>label:first-child{gap:6px}.opts .note{font-size:12px;color:#bdc2c4;padding-left:32px;line-height:1.2;margin-bottom:6px}
@@ -135,8 +135,8 @@ footer .img{flex:1;min-width:0;position:relative}footer .img img{width:100%;aspe
 .opts input[type=checkbox]{border:1.5px solid #bdc2c4;border-radius:2px}.opts input[type=checkbox]:checked{border:0;background:url(assets/rs/check.svg)}
 .opts input[type=radio]{background:url(assets/det/radio-off.svg)}.opts input[type=radio]:checked{background:url(assets/det/radio-on.svg)}
 .opts input:disabled,.opts input:disabled+span{opacity:.4;cursor:default}
-.mdl .pv{width:256px;height:166px;border-radius:8px;object-fit:cover;margin-top:35px}
-.mdl .ft{background:#09161d;height:63px;display:flex;justify-content:flex-end;align-items:center;gap:16px;padding:0 16px}
+.mdl .pv{width:256px;height:166px;border-radius:8px;object-fit:cover}
+.mdl .ft{background:#09161d;height:76px;display:flex;justify-content:flex-end;align-items:center;gap:16px;padding:0 16px}
 /* browser "open app" prompt (Figma 6930-93879) */
 .bp{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:60;width:480px;background:#fff;color:#1f1f1f;border-radius:0 0 14px 14px;box-shadow:0 4px 16px #0006;padding:22px 16px 18px;font-size:12px}
 .bp h3{font-size:15px;font-weight:500;margin-bottom:16px}.bp p{margin-bottom:14px}.bp label{display:flex;gap:8px;align-items:center}
@@ -169,14 +169,19 @@ footer .img{flex:1;min-width:0;position:relative}footer .img img{width:100%;aspe
 .tev .new{color:#c57bff;font-weight:500}.tev .btn img{margin-right:8px;vertical-align:-2px}
 .tev .btn.mute{background:#09161d}.tev .btn.on{background:#09161d}
 .gal video.main{background:#000}.thumbs video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-#v-help{position:relative;overflow:hidden}#v-help .hbg{position:absolute;inset:0 0 auto;height:677px;background:url(assets/help/logo.png) 0 239px no-repeat,radial-gradient(circle 804px at calc(100% + 520px) 596px,#17242d 99.8%,#128079 100%)}
+#v-help{position:relative;overflow:hidden}#v-help .hbg{position:absolute;inset:0 0 auto;height:677px;background:url(assets/help/bg.png) 0 0/100% 100% no-repeat}
 .hin{position:relative;padding:32px 32px 60px}.hin h1{font-size:32px;margin:0 0 8px}.hsub{color:#fff;margin:0 0 40px}.hin h2{font-size:18px;margin:0 auto 16px;max-width:1076px}
 .hvid,.hgrid,.hdisc{display:block;margin:0 auto 40px;max-width:1076px}.hvid iframe{width:100%;aspect-ratio:16/9;display:block;border-radius:8px;border:0}
 .hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.hcard{background:#2b383f;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}.hcard>img{width:100%;aspect-ratio:332/183;object-fit:cover}
 .hcard>div{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}.hcard h3{font-size:16px;margin:0}.hcard p{margin:0;color:#bdc2c4;font-size:14px}.hcard .mt{display:flex;gap:6px;align-items:center;font-size:12px}.hcard .mt img{width:14px}
 .hcard a{margin-top:auto;background:#4f5e65;color:#fff;border-radius:8px;height:40px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:500}
 .hdisc{display:flex;align-items:center;gap:16px;background:#2b383f;border-radius:8px;padding:17px 24px}.hdisc>img{width:62px}.hdisc b{flex:1;font-size:18px}.hdisc a{background:#5865f2;color:#fff;border-radius:8px;width:230px;height:36px;display:flex;gap:8px;align-items:center;justify-content:center;text-decoration:none}.hdisc a img{width:20px}
-</style></head><body>
+aside a[hidden]{display:none!important}.ncount{margin-left:auto;background:#2b383f;color:#fff;font-size:12px;line-height:18px;min-width:20px;padding:0 6px;border-radius:9px;text-align:center}.hrow.tt{margin:8px 32px 16px;padding:22px 0 24px;border-radius:24px;overflow:hidden;background:linear-gradient(112deg,#050708 60%,#1de9e3 62.5%,#25f4ee 64%,#ff2d6f 69%,#e8205f 73%,#050708 84%);gap:12px}
+.hrow.tt::after{content:"";position:absolute}.hrow.br{background:linear-gradient(0deg,#0006,#0000 40%),linear-gradient(100deg,#08080c 4%,#e526dc 24%,#b81cc0 45%,#6a1678 72%,#1c0b24 96%)}.hrow.tt .scr::after{display:none}.hrow.tt .hh b{font-size:16px;font-weight:500}.hrow.tt .hh a{color:#fff}.hrow.tt .hh a img{display:none}
+
+.hrow.tt .hc{flex:0 0 calc((100% - 80px)/6)}.hrow.tt .hc>img{height:auto;aspect-ratio:247/159}.hrow.tt .track{gap:16px!important;scroll-snap-type:x mandatory;scroll-padding:0 24px}.hrow.tt .hc{scroll-snap-align:start}.pg{display:flex;gap:4px;margin-left:8px}.pg button{background:none;border:0;color:#fff;font-size:22px;line-height:16px;cursor:pointer;padding:0 4px}.pg button:disabled{opacity:.35;cursor:default}.hrow.tt .hh>div{display:flex;align-items:center}.hrow.tt .track{gap:16px;padding:0 24px}.hrow.tt .hh{padding:0 24px}.hrow.tt .nx{display:none}.hrow.few .nx,.hrow.few .scr::after{display:none}.hrow.tt .hc{flex-basis:calc((100% - 64px)/5)}.hrow.sr{background:linear-gradient(0deg,#0006,#0000 40%),linear-gradient(105deg,#050708 10%,#c8102e 30%,#7a0f2a 42%,#1d3fa8 55%,#e8ecf5 68%,#9fb3e0 80%,#0b1a4a 95%)}.hrow.tt .track{padding:0!important;scroll-padding:0}.hrow.tt .scr{margin:0 24px;overflow:hidden}.crumb{display:flex;gap:12px;align-items:center;margin-bottom:-12px;font-size:13px;color:#fff}.crumb a{color:#fff;text-decoration:none}.crumb b{font-weight:400}.crumb span{color:#91979a}
+#hres{padding:24px 32px 48px}#hres h3{font-size:16px;font-weight:500;margin:0 0 16px}.rgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}.rgrid .hc{flex:none;width:auto}.rgrid .hc>img{height:auto;aspect-ratio:270/152}
+#qx{background:none;border:0;color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:0 0 0 6px;margin-left:auto}</style></head><body>
 <header class="top"><a href="#"><img src="assets/logo.svg" width="190" height="32" alt="Streamlabs"></a>
 <nav class="menu"><button>Products<i class="car"><img src="assets/carot.svg" width="8" height="5" alt=""></i></button><button>Resources<i class="car"><img src="assets/carot.svg" width="8" height="5" alt=""></i></button></nav>
 <a class="dash" href="#">Dashboard</a><button class="dl">Download Desktop</button></header>
@@ -185,7 +190,7 @@ footer .img{flex:1;min-width:0;position:relative}footer .img img{width:100%;aspe
 <a class="on" href="#home" data-view="home"><img src="assets/nav/home.svg" width="14" height="14" alt="">Home</a>
 <a href="#reactive" data-view="reactive"><img src="assets/nav/ai.svg" width="14" height="14" alt="">Reactive Sources <span class="new">New</span></a>
 <a href="#alert" data-view="alert"><img src="assets/nav/alert-box.svg" width="14" height="14" alt="">Alert Box</a>
-<a href="#inventory" data-view="inventory"><img src="assets/nav/save.svg" width="14" height="14" alt="">Inventory</a>
+<a href="#inventory" data-view="inventory" id="ninv" hidden><img src="assets/nav/save.svg" width="14" height="14" alt="">Inventory<span class="ncount" id="ninvc">0</span></a>
 <a href="#" id="colbtn" aria-expanded="false"><img src="assets/overview.svg" width="14" height="14" alt="">Collections<img class="chev" src="assets/home/dropdown.svg" width="14" height="14" alt=""></a>
 <div class="cols" id="cols" hidden></div>
 <a class="help" href="#help" data-view="help"><img src="assets/question.svg" width="14" height="14" alt="">Help/Guides</a>
@@ -263,7 +268,7 @@ footer .img{flex:1;min-width:0;position:relative}footer .img img{width:100%;aspe
 </div>
 <!-- ===== Home ===== -->
 <div id="v-home">
-<div class="hm-top">
+<div class="hm-top"><nav class="crumb" id="hcrumb" hidden></nav>
 <section class="banner" id="banner"><div class="txt">
 <h2><img src="assets/spark.svg" width="20" height="20" alt="">Meet the Game Pulse Widget!</h2>
 <p>Gameplay-powered widget that live reacts to your biggest on-stream gaming moments such as win streaks and kills.</p>
@@ -271,7 +276,7 @@ footer .img{flex:1;min-width:0;position:relative}footer .img img{width:100%;aspe
 <div class="btns"><button class="w" onclick="location.hash='#reactive'">Explore</button><button onclick="banner.remove()">Dismiss</button></div></div>
 <img class="vid" src="assets/banner.png" alt=""></section>
 <form class="fbar" id="fbar" onsubmit="return false">
-<label class="srch"><img src="assets/home/search.svg" width="14" height="14" alt=""><input id="q" type="search" placeholder="Search title, keyword, etc."></label>
+<label class="srch"><img src="assets/home/search.svg" width="14" height="14" alt=""><input id="q" type="text" placeholder="Search title, keyword, etc."><button type="button" id="qx" aria-label="Clear search" hidden>&times;</button></label>
 <div class="fld"><span>Preferred Colors</span><div class="sw"><img src="assets/home/colors.png" alt="Color swatches"></div></div>
 <div class="fld dd" id="ddType"><span>Type</span><button type="button" class="dd-btn"><b>All</b></button><div class="dd-menu" hidden></div></div>
 <div class="fld dd multi" id="ddInc"><span>Included widgets</span><button type="button" class="dd-btn"><b>All</b></button><div class="dd-menu" hidden></div></div>
@@ -280,6 +285,7 @@ footer .img{flex:1;min-width:0;position:relative}footer .img img{width:100%;aspe
 </form></div>
 <section class="hrec"><div class="hh"><b>Recommended for you</b><a href="#home">See All <img src="assets/rs/arrow.svg" width="14" height="14" alt=""></a></div><div class="scr"><div class="track" id="r0"></div><button class="nx" aria-label="Scroll right"><img src="assets/home/down.svg" width="14" height="14" alt=""></button></div></section>
 <div class="rows" id="rows"></div>
+<section id="hres" hidden><h3 id="hresh"></h3><div class="rgrid" id="hgrid"></div></section>
 <p id="hempty" class="sub" hidden>No themes match your search.</p>
 <footer><div class="txt"><div><h4>Keep the hype going with every play</h4>
 <p>Gameplay-powered widgets that live-react, overlays that shift, flash, and automate with every play.</p></div>
@@ -336,9 +342,9 @@ const RTYPES=["Game Events Counter","Game Pulse","Game Events Goals","Automation
 // ---------- shared builders ----------
 const rcard=([img,n,by],href,icon="assets/nav/home.svg")=>`<a class="rc" href="${href==='#owned'?href:'#details'}" data-name="${n}"><img src="${img.includes('/')?img:`assets/rs/${img}.png`}" alt=""><div class="info"><div class="n"><img src="${icon}" width="14" height="14" alt="">${n}</div><div class="by">by ${by}</div></div></a>`;
 // icon: card icon (default theme.svg); imgs: thumbnail overrides keyed by card index
-const hrow=([t,c],r,href,ai,icon,imgs={})=>{let h='';for(let i=0;i<c.length;i+=2)h+=`<a class="hc" href="#details" data-name="${c[i]}"><img src="${imgs[i/2]||`assets/t${(r+1)*8+i/2}.png`}" alt=""><div class="n"><img src="${icon||`assets/${ai&&AI.has(c[i])?'rs2/ai':'theme'}.svg`}" width="14" height="14" alt="">${c[i]}</div><div class="by">by ${c[i+1]}</div></a>`;
-return `<div class="hrow"><div class="hh"><b>${t}</b><a href="${href}">See all <img src="assets/home/seeall.svg" width="16" height="16" alt=""></a></div><div class="scr"><div class="track">${h}</div><button class="nx" aria-label="Scroll right"><img src="assets/home/down.svg" width="14" height="14" alt=""></button></div></div>`};
-document.addEventListener('click',e=>{const b=e.target.closest('.nx');if(b)b.previousElementSibling.scrollBy({left:600,behavior:'smooth'})});
+const hrow=([t,c],r,href,ai,icon,imgs={})=>{let h='';for(let i=['Grand Theft Auto','Featured Overlays','TikTok & Shorts Friendly'].includes(t)&&href==='#home'?2:0;i<c.length;i+=2)h+=`<a class="hc" href="#details" data-name="${c[i]}"><img src="${imgs[i/2]||`assets/t${(r+1)*8+i/2}.png`}" alt=""><div class="n"><img src="${icon||`assets/${ai&&AI.has(c[i])?'rs2/ai':'theme'}.svg`}" width="14" height="14" alt="">${c[i]}</div><div class="by">by ${c[i+1]}</div></a>`;
+return `<div class="hrow${t.startsWith('TikTok')?' tt':t==='Battle Royale'?' tt br':t==='Sports & Racing'?' tt sr':''}${c.length<12?' few':''}"><div class="hh"><b>${t}</b>${t.startsWith('TikTok')||t==='Battle Royale'||t==='Sports & Racing'?`<div><a href="${href}">See all</a><span class="pg"><button class="pv" aria-label="Previous" disabled>&lsaquo;</button><button class="pn" aria-label="Next">&rsaquo;</button></span></div>`:`<a href="${href}">See all <img src="assets/home/seeall.svg" width="16" height="16" alt=""></a>`}</div><div class="scr"><div class="track">${h}</div><button class="nx" aria-label="Scroll right"><img src="assets/home/down.svg" width="14" height="14" alt=""></button></div></div>`};
+document.addEventListener('click',e=>{const g=e.target.closest('.pg button');if(g){const t=g.closest('.hrow').querySelector('.track');t.scrollBy({left:(g.classList.contains('pn')?1:-1)*(t.clientWidth-32),behavior:'smooth'});setTimeout(()=>{const[p,n]=g.parentNode.children;p.disabled=t.scrollLeft<4;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4},450);return}const b=e.target.closest('.nx');if(b)b.previousElementSibling.scrollBy({left:600,behavior:'smooth'})});
 
 // ---------- shared dropdowns ----------
 const single=(dd,opts)=>{dd.querySelector('.dd-menu').innerHTML=opts.map(o=>`<button type="button" class="dd-it" data-v="${o}">${o}</button>`).join('')};
@@ -384,18 +390,33 @@ if(o==='Most recent')list.reverse();
 else if(o==='Trending')list.sort((a,b)=>(a.i*7+3)%n-(b.i*7+3)%n);
 else if(o==='Most relevant')list.sort((a,b)=>score(a.c.dataset.name,s)-score(b.c.dataset.name,s)||a.i-b.i);
 return list.map(x=>x.c)};
-const applyHome=()=>{const s=q.value.trim().toLowerCase();
+const applyHome=()=>{const s=(typeof qc==='string'?qc:'').toLowerCase();
 if(s&&ddSort.dataset.v!=='Most relevant'&&!ddSort.dataset.user){setVal(ddSort,'Most relevant');ddSort.dataset.auto='1'}
 if(!s&&ddSort.dataset.auto){setVal(ddSort,'Most popular');delete ddSort.dataset.auto}
 const o=ddSort.dataset.v,types=[...ddInc.querySelectorAll('input:not(.all):checked')].map(i=>i.value);let any=0;
 for(const [t,cards] of orig){const list=sortCards(cards,o,s);t.append(...list);t.scrollLeft=0;let has=0;
 list.forEach(c=>{c.hidden=(!!s&&!c.dataset.name.toLowerCase().includes(s))||(types.length&&!types.some(w=>c.dataset.w.split('|').includes(w)));has||=!c.hidden});
-t.closest('.hrow,.hrec').hidden=!has;any||=has}hempty.hidden=any};
+t.closest('.hrow,.hrec').hidden=!has;any||=has}hempty.hidden=any;if(typeof results==='function')results()};
 // a sort the user picks while searching sticks until the search is cleared
 ddSort.addEventListener('ddchange',()=>{delete ddSort.dataset.auto;ddSort.dataset.user=q.value.trim()?'1':''});
 fbar.addEventListener('ddchange',applyHome);
-q.oninput=()=>{if(!q.value.trim())delete ddSort.dataset.user;applyHome()};
-fbar.onreset=()=>setTimeout(()=>{ddInc.reset();setVal(ddType,'All');delete ddSort.dataset.user;delete ddSort.dataset.auto;setVal(ddSort,'Most popular');closeAll();applyHome()});
+// ---------- search results view ----------
+const TCOUNT={All:380,Overlays:240,'Reactive Sources':96,Automations:6,Alerts:120,'Widget Themes':88};
+let qc='';const results=()=>{const raw=qc,on=!!raw,ty=ddType.dataset.v||'All',w=[...ddInc.querySelectorAll('input:not(.all):checked')].length;
+hres.hidden=hcrumb.hidden=!on;document.querySelector('.hrec').hidden=on;rows.hidden=on;document.querySelector('#v-home footer').hidden=on;if(on)hempty.hidden=true;
+if(!on)return;const c=[`<a href="#home" data-home>Home</a>`,`<b>Search: "${raw.replace(/</g,'&lt;')}"</b>`];if(ty!=='All')c.push(`<b>Type: ${ty}</b>`);if(w)c.push(`<b>Included Widgets: (${w})</b>`);
+hcrumb.innerHTML=c.join('<span>&rsaquo;</span>');
+hresh.textContent=`${TCOUNT[ty]} ${raw[0].toUpperCase()+raw.slice(1)} ${ty==='All'?'(All)':ty}${w?` (${w} widgets)`:''}`;
+const seen=new Set,src=[...document.querySelectorAll('#rows .hc')].filter(a=>!seen.has(a.dataset.name)&&seen.add(a.dataset.name)),l=raw.toLowerCase();
+src.sort((a,b)=>b.dataset.name.toLowerCase().includes(l)-a.dataset.name.toLowerCase().includes(l));
+hgrid.innerHTML='';for(let i=0;i<25;i++){const k=src[i%src.length].cloneNode(true);k.hidden=false;hgrid.append(k)}};
+qx.onclick=()=>{q.value='';qx.hidden=true;qc='';q.oninput();applyHome()};
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){qc=q.value.trim();delete ddSort.dataset.user;applyHome()}});
+q.addEventListener('input',()=>{qx.hidden=!q.value;if(!q.value.trim()&&qc){qc='';applyHome()}});
+hcrumb.onclick=e=>{if(e.target.closest('[data-home]')){e.preventDefault();fbar.reset()}};
+
+q.oninput=()=>{if(!q.value.trim())delete ddSort.dataset.user};
+fbar.onreset=()=>setTimeout(()=>{qc='';ddInc.reset();setVal(ddType,'All');delete ddSort.dataset.user;delete ddSort.dataset.auto;setVal(ddSort,'Most popular');closeAll();applyHome()});
 applyHome();
 
 // ---------- Alert Box ----------
@@ -406,7 +427,7 @@ ab0.innerHTML=abc([["Arch Widgets","Streamlabs","a4"],["Darken Widgets","Streaml
 const ABR=[["Trending in Games",[["Snowfall Widgets","SylphVisuals","b3"],["Christmas Vibes Game Pulse Widgets","Kron","b0"],["Pixel Pirates Alert","Kudos","b2"],["Pride Minimal Alert Box","Streamlabs","b6"],["Jasper's Game Day Alert Box & Donation Goal Widget","Streamlabs","b4"],["Pride Neon Widgets","Streamlabs","b1"],["Refined Alert Box","Tactical Lion Designs","b5"]]],
 ["New Widgets",[["Neon Xmas Widgets","SylphVisuals","c0"],["Dark Christmas Game Pulse Widgets","Kron","c2"],["Christmas Star Alert Box","SylphVisuals","c1"],["Winter Lofi Alert Box","FragileGFX","c5"],["Neon Starlight Game Pulse Widgets","Kron","c4"],["lofi christmas widgets","Imagine","c6"],["Retro Lofi Widgets","FragileGFX","c3"]]],
 ["Clean & Minimal",[["Minimal Black Gamepulse Widgets","Stream Pulse","d0"],["Minimal Ping Game Pulse Widgets","Kron","d4"],["Notify Flow Game Pulse Widgets","Kron","d1"],["Fusion Game Pulse","Imagine","d3"],["CyberTek Stream Widgets","Stream Pulse","d2"],["Neon RGB Game Pulse","Imagine","d5"],["Paper Pops Gamepulse Widgets","Stream Pulse","d6"]]]];
-abrows.innerHTML=ABR.map(([t,l],i)=>hrow([t,l.flatMap(c=>[c[0],c[1]])],i,'#alert',false,ABI,Object.fromEntries(abc(l).map((c,k)=>[k,c[2]])))).join('');
+abrows.innerHTML=ABR.map(([t,l],i)=>hrow([t,l.flatMap(c=>[c[0],c[1]])],i,'#alert',false,ABI,Object.fromEntries(abc(l).map((c,k)=>[k,c[2]])))).join('');abrows.insertAdjacentHTML('beforeend',hrow(['Sports & Racing',['Pitch Day','SylphVisuals','Red Line','SylphVisuals','Sports Alerts','SylphVisuals','Superstars Sports','SylphVisuals','Maelstrom','SylphVisuals','Touchdown','SylphVisuals']],0,'#alert',false,ABI,[0,1,2,3,4,5].map(k=>`assets/sr/${k}.jpg`)));
 single(ddASort,["Most relevant","Trending","Most recent","Most popular"]);setVal(ddASort,'Most popular');
 const aorig=new Map([...abv.querySelectorAll('.track')].map(t=>[t,[...t.children]]));
 const applyAB=()=>{const s=aq.value.trim().toLowerCase();
@@ -436,12 +457,12 @@ crs.addEventListener('click',e=>{const a=e.target.closest('.arw');if(a)go(slide+
 go(slide);
 // cards (Reactive Type categories are placeholder assignments, not specified in Figma)
 rs0.innerHTML=[["g0","Pixel","Free · 24k installs"],["g1","Retro Lofi","Free · 24k installs"],["g2","Tempest v2","Ultra · 9k installs"],["g3","Streak","Free · 24k installs"],["g4","DROID","Free · 24k installs"],["g5","Polar Lights","some1new"],["g5","Polar Lights","some1new"]].map(c=>rcard(c,'#reactive')).join('');
-rsrows.innerHTML=R.map((x,i)=>hrow(x,i,'#reactive',true)).join('');
+rsrows.innerHTML=hrow(['Trending Reactive Sources',R[1][1]],1,'#reactive',true)+hrow(['Game Pulse',R[2][1]],2,'#reactive',true)+hrow(['Battle Royale',['Battle 6','SylphVisuals','Apex Arena','SylphVisuals','Jungle Ops','SylphVisuals','Battlezone','SylphVisuals','Desert Strike','SylphVisuals','Night Raid','SylphVisuals']],0,'#reactive',true,'assets/rs2/ai.svg',[0,1,2,3,4,5].map(k=>`assets/br/${k}.jpg`))+hrow(['Game Events',R[2][1].slice(0,4)],2,'#reactive',true);
 [...rsv.querySelectorAll('.rc,.hc')].forEach((c,k)=>c.dataset.cat=RTYPES[(k*3)%RTYPES.length]);
 // Automations row (Figma 7010-32371..32435), all Reactive Type "Automations"
 {const A=[['Fortnite','fortnite-override.jpeg'],['Valorant','valorant.jfif'],['League of Legends','league of legends.jfif'],['Marvel Rivals','marvel rivals.png'],['Counter Strike 2','counter strike 2.jpg'],['Warzone','warzone.jpg']];
-rsrows.insertAdjacentHTML('afterbegin',hrow(['Automations',A.flatMap(a=>[a[0],'Streamlabs'])],0,'#reactive',true,'assets/rs2/ai.svg',A.map(a=>'assets/automation/title-images/'+encodeURI(a[1]))));
-rsrows.firstElementChild.querySelectorAll('.hc').forEach(c=>c.dataset.cat='Automations');rsrows.querySelector('.hc[data-name="Fortnite"]').dataset.auto='fortnite'}
+rsrows.firstElementChild.insertAdjacentHTML('afterend',hrow(['Stream Automations',A.flatMap(a=>[a[0],'Streamlabs'])],0,'#reactive',true,'assets/rs2/ai.svg',A.map(a=>'assets/automation/title-images/'+encodeURI(a[1]))));
+rsrows.children[1].querySelectorAll('.hc').forEach(c=>c.dataset.cat='Automations');rsrows.querySelector('.hc[data-name="Fortnite"]').dataset.auto='fortnite'}
 // filters (Specific Game / Language / Platform don't filter the placeholder cards yet)
 single(ddRType,["All",...RTYPES]);setVal(ddRType,'All');
 multi(ddGame,["Apex Legends","Arc Raiders","Battlefield 6","Call of Duty: Black Ops 6 & 7","Call of Duty: Warzone","Counter-Strike 2 (CS2)","Dead by Daylight","Deadlock","Fortnite","League of Legends","Marvel Rivals","Overwatch 2","Valorant","War Thunder"],'All Supported Games (Global)');
@@ -457,7 +478,7 @@ rq.oninput=applyRS;rbar.addEventListener('ddchange',applyRS);
 // starts empty; bundles are added on Select & Install. Kept in this browser only (placeholder for a real account).
 const ITYPES=["Overlays","Alerts","Widget Themes"];
 let inv=[];
-const saveInv=()=>{}; // inventory lives in memory only, so a refresh empties it
+const saveInv=()=>{ninv.hidden=!inv.length;ninvc.textContent=inv.length}; // inventory lives in memory only, so a refresh empties it
 const renderInv=()=>{igrid.innerHTML=inv.map(c=>rcard([c.img,c.name,c.by],'#owned')).join('');
 [...igrid.children].forEach((c,k)=>c.dataset.type=ITYPES[k%3]);applyInv()};
 single(ddIType,["All",...ITYPES]);setVal(ddIType,'All');
